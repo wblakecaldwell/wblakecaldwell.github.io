@@ -11,8 +11,8 @@ window.SITE_DATA = {
       kind: "Simulation",
       media: "./assets/place-timelapse.gif",
       mediaAlt: "Local AI r/place simulation timelapse",
-      ctaLabel: "Watch 2K Timelapse ↗",
-      ctaUrl: "https://github.com/wblakecaldwell/place-sim",
+      ctaLabel: "Watch Timelapse ↗",
+      ctaUrl: "https://www.youtube.com/shorts/_u58HAm0dvw",
       repoUrl: "https://github.com/wblakecaldwell/place-sim",
       hood: {
         summary: "Runs entirely on Apple Silicon with zero cloud APIs. Every citizen placement, emergent faction concept, pixel-art blueprint, and diplomatic message happens locally.",
@@ -118,30 +118,30 @@ window.SITE_DATA = {
   videos: [
     {
       id: "vid-1",
-      title: "88 Million Pixels in 20 Seconds — Local AI r/place",
-      duration: "04:12",
+      title: "I Removed Borders From My AI r/place Sim (#2)",
+      duration: "SHORT",
       tag: "TIMELAPSE",
       thumb: "./assets/place-final.png",
-      youtubeId: null,
-      note: "6-hour local Apple Silicon run compressed into 60fps 2K."
+      youtubeId: "_u58HAm0dvw",
+      note: "What happens when 200 local AI factions lose their borders on the canvas."
     },
     {
       id: "vid-2",
-      title: "The Very Big World Problem — AI Read-Along Cartoon",
-      duration: "02:48",
+      title: "A 1950s Fever Dream Children's Book (Written & Voiced by Local AI)",
+      duration: "YOUTUBE",
       tag: "FEVER DREAM",
       thumb: "./assets/fever-p1.png",
-      youtubeId: null,
+      youtubeId: "qAu-ibAaiDA",
       note: "Gemma 4 script + MLX art + Qwen3-TTS voice + LTX-2.5 animation."
     },
     {
       id: "vid-3",
-      title: "Flying Through Honeylight at Dusk",
-      duration: "01:35",
+      title: "I Made a Game Where You Fly a Bee Like a Racing Drone",
+      duration: "YOUTUBE",
       tag: "GAMEPLAY",
       thumb: "./assets/honeylight-meadow.png",
-      youtubeId: null,
-      note: "First-person honeybee flight test over the meadow and hive tree."
+      youtubeId: "dpzgeuKaTzM",
+      note: "First-person honeybee FPV flight through Honeylight's meadow."
     }
   ],
 
