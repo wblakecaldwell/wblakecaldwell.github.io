@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>blakecaldwell.net — Curiosities, Games &amp; Local AI Oddities</title>
+  <meta name="description" content="A sunny desk of oddities, browser games, 2K local AI simulations, and half-baked experiments built mostly on Apple Silicon." />
+  <meta property="og:title" content="blakecaldwell.net — Curiosities, Games &amp; Local AI Oddities" />
+  <meta property="og:description" content="Weird local AI experiments, browser games, and useful little tools by Blake." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://blakecaldwell.net/" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='2' y='2' width='28' height='28' fill='%23ffe066' stroke='%231a1a1a' stroke-width='3'/><text x='16' y='22' text-anchor='middle' font-family='monospace' font-weight='bold' font-size='16' fill='%231a1a1a'>B</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Silkscreen:wght@400;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="menubar">
+    <div class="menu-left">
+      <a class="os-logo" href="./">BLAKECALDWELL.NET</a>
+      <span class="menu-sub">LOCAL AI WORKBENCH · APPLE SILICON</span>
+    </div>
+    <button class="mystery-btn" id="rockBtn" type="button">🪨 Turn Over a Random Rock</button>
+  </div>
+
+  <main class="wrap">
+    <div class="window">
+      <div class="titlebar">
+        <div class="dots"><span class="dot r"></span><span class="dot"></span><span class="dot g"></span></div>
+        <span>CURIOSITY_EXPLORER.APP</span>
+        <span>v2026</span>
+      </div>
+
+      <div class="win-body">
+        <div class="intro">
+          <div>
+            <h1>ODDITIES, GAMES &amp; LOCAL AI TOYS</h1>
+            <p>A sunny little desk of things built with local models, Three.js, and questionable amounts of enthusiasm. Poke through the folders below—every item has an <strong>Inspector</strong> if you want to see under the hood.</p>
+          </div>
+          <aside class="info-card">
+            <div><strong>by:</strong> Blake</div>
+            <div><strong>cloud APIs:</strong> mostly 0</div>
+            <div><strong>code:</strong> <a href="https://github.com/wblakecaldwell" target="_blank" rel="noopener">github ↗</a></div>
+          </aside>
+        </div>
+      </div>
+
+      <div class="folder-tabs" role="tablist">
+        <button class="ftab active" role="tab" aria-selected="true" data-pane="curiosities">📁 Curiosities (<span id="cnt-curiosities"></span>)</button>
+        <button class="ftab" role="tab" aria-selected="false" data-pane="watch">📺 Screening Room (<span id="cnt-watch"></span>)</button>
+        <button class="ftab" role="tab" aria-selected="false" data-pane="lab">🦺 The Lab — WIP (<span id="cnt-lab"></span>)</button>
+        <button class="ftab" role="tab" aria-selected="false" data-pane="working-with-ai">🧰 Working With AI (<span id="cnt-ai"></span>)</button>
+      </div>
+
+      <section class="pane active" id="pane-curiosities" role="tabpanel">
+        <div class="desk-grid" id="dGrid"></div>
+        <div class="sub-divider">AROUND THE HOUSE // USEFUL LITTLE TOOLS</div>
+        <div class="mini-row" id="mRow"></div>
+      </section>
+
+      <section class="pane" id="pane-watch" role="tabpanel">
+        <div class="vgrid" id="vGrid"></div>
+      </section>
+
+      <section class="pane" id="pane-lab" role="tabpanel">
+        <p class="lab-banner">
+          ⚠ SAFETY GEAR REQUIRED — Half-baked prototypes, experiments in progress, and things that might still catch fire.
+        </p>
+        <div class="mini-row" id="lRow"></div>
+      </section>
+
+      <section class="pane" id="pane-working-with-ai" role="tabpanel">
+        <p class="ai-intro">Not a manifesto—just tooling and patterns that have actually been working for me.</p>
+        <div class="desk-grid" id="wGrid"></div>
+      </section>
+    </div>
+
+    <footer class="status-foot">
+      <span>STATUS: ALL LOCAL SYSTEMS NOMINAL · MADE BY BLAKE</span>
+      <span>ARCHIVE: <a href="https://blakecaldwell.net/before-times/">THE BEFORE TIMES (2015–2020)</a> — when we typed code by hand</span>
+    </footer>
+  </main>
+
+  <!-- Retro Inspector Window Modal -->
+  <div class="insp-bg" id="iBg" aria-hidden="true">
+    <div class="insp-win" role="dialog" aria-modal="true" aria-labelledby="iTitle">
+      <div class="insp-bar">
+        <span>🔧 INSPECTOR // UNDER THE HOOD</span>
+        <button class="rbtn close-btn" id="iClose" type="button" aria-label="Close inspector">✕</button>
+      </div>
+      <div class="insp-body">
+        <h2 id="iTitle"></h2>
+        <p id="iSummary" class="insp-summary"></p>
+        <div class="istack" id="iStack"></div>
+        <div id="iPipe" class="ipipe"></div>
+        <div id="iQuirk" class="iquirk"></div>
+        <div id="iRepoWrap">
+          <a class="rbtn repo-btn" id="iRepo" href="#" target="_blank" rel="noopener">Open Source on GitHub ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
