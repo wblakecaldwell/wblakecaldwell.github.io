@@ -15,18 +15,21 @@
     const hasPages = Array.isArray(c.pages) && c.pages.length > 1;
     if (hasPages) pageIdx[c.id] = 0;
     const firstCap = c.pageCaptions ? c.pageCaptions[0] : '';
+    const firstUrl = c.pageUrls ? c.pageUrls[0] : '';
+    const imgTag = `<img id="dimg-${c.id}" src="${c.media}" alt="${c.mediaAlt}" loading="lazy" />`;
     return `
       <article class="dcard">
         <div class="dcard-bar"><span>${c.kind.toUpperCase()}</span><span>${c.badge}</span></div>
         <div class="dcard-media">
-          <img id="dimg-${c.id}" src="${c.media}" alt="${c.mediaAlt}" loading="lazy" />
+          ${firstUrl ? `<a id="dlink-${c.id}" href="${firstUrl}" target="_blank" rel="noopener" title="Open ${firstCap || c.title}">${imgTag}</a>` : imgTag}
           ${firstCap ? `<span class="media-caption" id="dcap-${c.id}">${firstCap}</span>` : ''}
         </div>
         <div class="dcard-body">
           <h3>${c.title}</h3>
           <p>${c.tagline} ${c.blurb}</p>
           <div class="dcard-foot">
-            ${hasPages ? `<button class="rbtn" type="button" data-flip-id="${c.id}">${c.flipLabel || '📖 Flip'}</button>` : ''}
+            ${hasPages && c.hasPrev ? `<button class="rbtn" type="button" data-flip-id="${c.id}" data-flip-dir="-1" aria-label="Previous">◀</button>` : ''}
+            ${hasPages ? `<button class="rbtn" type="button" data-flip-id="${c.id}" data-flip-dir="1">${c.flipLabel || '📖 Flip'}</button>` : ''}
             ${c.ctaUrl ? `<a class="rbtn sky" href="${c.ctaUrl}" target="_blank" rel="noopener">${c.ctaLabel}</a>` : ''}
             <button class="rbtn inspect" type="button" data-hood="${c.id}">🔧 Inspect</button>
           </div>
@@ -140,13 +143,21 @@
     const f = e.target.closest('[data-flip-id]');
     if (f) {
       const id = f.dataset.flipId;
+      const dir = Number(f.dataset.flipDir || 1);
       const it = all[id];
-      pageIdx[id] = (pageIdx[id] + 1) % it.pages.length;
+      const len = it.pages.length;
+      pageIdx[id] = (pageIdx[id] + dir + len) % len;
+      const idx = pageIdx[id];
       const img = document.getElementById('dimg-' + id);
-      img.src = it.pages[pageIdx[id]];
-      img.classList.toggle('portrait-fit', id === 'meme-yearbook' && pageIdx[id] > 0);
+      img.src = it.pages[idx];
+      img.classList.toggle('portrait-fit', id === 'meme-yearbook' && idx > 0);
       const cap = document.getElementById('dcap-' + id);
-      if (cap && it.pageCaptions) cap.textContent = it.pageCaptions[pageIdx[id]];
+      if (cap && it.pageCaptions) cap.textContent = it.pageCaptions[idx];
+      const link = document.getElementById('dlink-' + id);
+      if (link && it.pageUrls) {
+        link.href = it.pageUrls[idx];
+        link.title = 'Open ' + (it.pageCaptions ? it.pageCaptions[idx] : it.title);
+      }
       return;
     }
 
