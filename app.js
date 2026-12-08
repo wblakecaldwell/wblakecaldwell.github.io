@@ -64,13 +64,51 @@
   `).join('');
 
   // The Lab
-  document.getElementById('lRow').innerHTML = D.lab.map(l => `
-    <article class="mrow-card lab-card">
-      <span class="lab-badge">${l.status}</span>
-      <h4>${l.title}</h4>
-      <p>${l.note}</p>
-    </article>
-  `).join('');
+  const labUpdatedEl = document.getElementById('labUpdated');
+  if (labUpdatedEl) {
+    labUpdatedEl.textContent = D.labUpdated ? `Updated ${D.labUpdated}` : '';
+  }
+
+  function labStatusClass(status) {
+    const key = String(status || '').toLowerCase().replace(/\s+/g, '-');
+    if (key === 'active') return 'is-active';
+    if (key === 'brewing') return 'is-brewing';
+    if (key === 'prototype') return 'is-prototype';
+    if (key === 'on-ice') return 'is-on-ice';
+    return 'is-brewing';
+  }
+
+  document.getElementById('lRow').innerHTML = D.lab.map(l => {
+    const linkTarget = l.tryUrl || l.repoUrl || '';
+    const mediaHtml = l.thumb
+      ? `<div class="lab-media">${linkTarget ? `<a href="${linkTarget}" target="_blank" rel="noopener"><img src="${l.thumb}" alt="${l.thumbAlt || l.title}" loading="lazy" /></a>` : `<img src="${l.thumb}" alt="${l.thumbAlt || l.title}" loading="lazy" />`}</div>`
+      : '';
+    const logHtml = Array.isArray(l.log) && l.log.length
+      ? `<ul class="lab-log">${l.log.map(entry => `<li><span class="lab-log-date">${entry.date}</span><span>${entry.text}</span></li>`).join('')}</ul>`
+      : '';
+    const hasFoot = Boolean(l.tryUrl || l.repoUrl);
+    const footHtml = hasFoot
+      ? `<div class="lab-foot">
+          ${l.tryUrl ? `<a class="rbtn sky small" href="${l.tryUrl}" target="_blank" rel="noopener">${l.tryLabel || 'Try It ↗'}</a>` : ''}
+          ${l.repoUrl ? `<a class="rbtn small" href="${l.repoUrl}" target="_blank" rel="noopener">GitHub ↗</a>` : ''}
+        </div>`
+      : '';
+    return `
+      <article class="lab-card">
+        <div class="lab-card-bar ${labStatusClass(l.status)}">
+          <span>${l.status}</span>
+          ${l.updated ? `<span class="lab-card-date">${l.updated}</span>` : ''}
+        </div>
+        ${mediaHtml}
+        <div class="lab-body">
+          <h4>${l.title}</h4>
+          <p>${l.note}</p>
+          ${logHtml}
+          ${footHtml}
+        </div>
+      </article>
+    `;
+  }).join('');
 
   // Working With AI
   document.getElementById('wGrid').innerHTML = D.workingWithAi.map(a => `

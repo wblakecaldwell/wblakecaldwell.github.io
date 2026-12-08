@@ -292,16 +292,30 @@ window.SITE_DATA = {
     }
   ],
 
+  // Optional short date stamp shown in The Lab banner
+  labUpdated: "Dec 8",
+
+  // Lab Entries (newest-first).
+  // Statuses: "ACTIVE" | "BREWING" | "PROTOTYPE" | "ON ICE"
+  // Optional fields: updated, repo, thumb, thumbAlt, log ([{ date, text }]), tryUrl, tryLabel, repoUrl
   lab: [
     {
       status: "BREWING",
-      title: "place-sim: More Realistic Pixel-Placing Behavior",
-      note: "Working on more natural, human-like placement dynamics—organic build waves, chaotic border skirmishes, and emergent crowd behavior instead of robotic fills."
+      title: "Honeylight: Drone Racetrack & New Levels",
+      updated: "Nov 30",
+      repo: "wblakecaldwell/honeylight",
+      note: "Tuning the drone-style racetrack flow and exploring brand-new levels beyond the main meadow.",
+      tryUrl: "https://blakecaldwell.net/honeylight/",
+      tryLabel: "Play Meadow ↗",
+      repoUrl: "https://github.com/wblakecaldwell/honeylight"
     },
     {
       status: "BREWING",
-      title: "Honeylight: Drone Racetrack & New Levels",
-      note: "Tuning the drone-style racetrack flow and exploring brand-new levels beyond the main meadow."
+      title: "place-sim: More Realistic Pixel-Placing Behavior",
+      updated: "Nov 24",
+      repo: "wblakecaldwell/place-sim",
+      note: "Working on more natural, human-like placement dynamics—organic build waves, chaotic border skirmishes, and emergent crowd behavior instead of robotic fills.",
+      repoUrl: "https://github.com/wblakecaldwell/place-sim"
     },
     {
       status: "PROTOTYPE",
@@ -314,7 +328,7 @@ window.SITE_DATA = {
       note: "Building tight, tactile 2D platformer prototypes—chasing that snappy classic jump arc and pixel-crisp feel."
     },
     {
-      status: "EXPERIMENT",
+      status: "PROTOTYPE",
       title: "LTX-2.5 Animated Storybook Transitions",
       note: "Testing whether local image-to-video can animate 1950s storybook spreads without melting characters' faces on frame 14."
     }
