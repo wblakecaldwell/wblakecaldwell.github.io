@@ -1,13 +1,15 @@
 // Content for blakecaldwell.net
-// To add a curiosity, YouTube video, Lab WIP item, or Working With AI note, edit this file.
+// To add a curiosity, YouTube video, Lab Entry, or Working With AI note, edit this file.
 window.SITE_DATA = {
   curiosities: [
     {
       id: "emergence-lab",
+      pinned: true,
+      domain: "games-sims",
       title: "Emergence Lab",
       tagline: "Simple local rules producing planned-looking worlds.",
-      blurb: "A growing collection of interactive HTML5 Canvas simulations—starling murmurations, slime mold transit webs, Turing patterns, particle life, synchronizing fireflies, and more. Zero dependencies, zero build step.",
-      badge: "PLAYABLE",
+      blurb: "A growing gallery of 38 interactive HTML5 Canvas & WebGL2 simulations—starling murmurations, slime mold transit webs, neural cellular automata, Chladni wave nodes, Rayleigh–Bénard convection, and Field Notes. Zero dependencies, zero build step.",
+      badge: "PLAYABLE · 38 SIMS",
       kind: "Simulation Lab",
       media: "https://blakecaldwell.net/emergence-lab/previews/starlings.gif",
       pages: [
@@ -15,7 +17,8 @@ window.SITE_DATA = {
         "https://blakecaldwell.net/emergence-lab/previews/arrows.gif",
         "https://blakecaldwell.net/emergence-lab/previews/ant-colony.gif",
         "https://blakecaldwell.net/emergence-lab/previews/slime-mold.gif",
-        "https://blakecaldwell.net/emergence-lab/previews/living-image.gif",
+        "https://blakecaldwell.net/emergence-lab/previews/nca-baseline.gif",
+        "https://blakecaldwell.net/emergence-lab/previews/nca-lab.gif",
         "https://blakecaldwell.net/emergence-lab/previews/particle-life.gif",
         "https://blakecaldwell.net/emergence-lab/previews/termite-mound.gif",
         "https://blakecaldwell.net/emergence-lab/previews/reaction-diffusion.gif",
@@ -31,14 +34,31 @@ window.SITE_DATA = {
         "https://blakecaldwell.net/emergence-lab/previews/crowd-lanes.gif",
         "https://blakecaldwell.net/emergence-lab/previews/honeycomb.gif",
         "https://blakecaldwell.net/emergence-lab/previews/predator-prey.gif",
-        "https://blakecaldwell.net/emergence-lab/previews/ising-magnet.gif"
+        "https://blakecaldwell.net/emergence-lab/previews/ising-magnet.gif",
+        "https://blakecaldwell.net/emergence-lab/previews/differential-growth.gif",
+        "https://blakecaldwell.net/emergence-lab/previews/river-meanders.gif",
+        "https://blakecaldwell.net/emergence-lab/previews/snowflake-growth.gif",
+        "https://blakecaldwell.net/emergence-lab/previews/sand-dunes.gif",
+        "https://blakecaldwell.net/emergence-lab/previews/schelling-segregation.gif",
+        "https://blakecaldwell.net/emergence-lab/previews/forest-fire.gif",
+        "https://blakecaldwell.net/emergence-lab/previews/echo-chambers.gif",
+        "https://blakecaldwell.net/emergence-lab/previews/chladni-patterns.gif",
+        "https://blakecaldwell.net/emergence-lab/previews/penguin-huddle.gif",
+        "https://blakecaldwell.net/emergence-lab/previews/chemotaxis.gif",
+        "https://blakecaldwell.net/emergence-lab/previews/bait-ball.gif",
+        "https://blakecaldwell.net/emergence-lab/previews/rolling-swarm.gif",
+        "https://blakecaldwell.net/emergence-lab/previews/braitenberg-vehicles.gif",
+        "https://blakecaldwell.net/emergence-lab/previews/elementary-ca.gif",
+        "https://blakecaldwell.net/emergence-lab/previews/rhythmic-applause.gif",
+        "https://blakecaldwell.net/emergence-lab/previews/convection-cells.gif"
       ],
       pageCaptions: [
         "Murmuration",
         "Arrows",
         "Ant Colony Foraging",
         "Physarum Slime Mold",
-        "Blind Swarm Image",
+        "Growing Neural CA",
+        "Living Petri Dish (NCA Lab)",
         "Particle Life",
         "Termite Woodchips",
         "Turing Patterns",
@@ -54,14 +74,31 @@ window.SITE_DATA = {
         "Pedestrian Lanes",
         "Emergent Honeycomb",
         "Foxes, Rabbits & Grass",
-        "Ising Phase Transition"
+        "Ising Phase Transition",
+        "Differential Growth",
+        "River Meanders",
+        "Dendritic Snowflakes",
+        "Aeolian Sand Dunes",
+        "Schelling Segregation",
+        "Forest Fire (SOC)",
+        "Echo Chambers",
+        "Chladni Wave Nodes",
+        "Emperor Penguin Huddle",
+        "Bacterial Chemotaxis",
+        "Bait Ball & Predator",
+        "Rolling Swarm",
+        "Braitenberg Vehicles",
+        "Elementary Automata",
+        "Rhythmic Applause",
+        "Rayleigh–Bénard Convection"
       ],
       pageUrls: [
         "https://blakecaldwell.net/emergence-lab/starlings/",
         "https://blakecaldwell.net/emergence-lab/arrows/",
         "https://blakecaldwell.net/emergence-lab/ant-colony/",
         "https://blakecaldwell.net/emergence-lab/slime-mold/",
-        "https://blakecaldwell.net/emergence-lab/living-image/",
+        "https://blakecaldwell.net/emergence-lab/nca-baseline/",
+        "https://blakecaldwell.net/emergence-lab/nca-lab/",
         "https://blakecaldwell.net/emergence-lab/particle-life/",
         "https://blakecaldwell.net/emergence-lab/termite-mound/",
         "https://blakecaldwell.net/emergence-lab/reaction-diffusion/",
@@ -77,7 +114,23 @@ window.SITE_DATA = {
         "https://blakecaldwell.net/emergence-lab/crowd-lanes/",
         "https://blakecaldwell.net/emergence-lab/honeycomb/",
         "https://blakecaldwell.net/emergence-lab/predator-prey/",
-        "https://blakecaldwell.net/emergence-lab/ising-magnet/"
+        "https://blakecaldwell.net/emergence-lab/ising-magnet/",
+        "https://blakecaldwell.net/emergence-lab/differential-growth/",
+        "https://blakecaldwell.net/emergence-lab/river-meanders/",
+        "https://blakecaldwell.net/emergence-lab/snowflake-growth/",
+        "https://blakecaldwell.net/emergence-lab/sand-dunes/",
+        "https://blakecaldwell.net/emergence-lab/schelling-segregation/",
+        "https://blakecaldwell.net/emergence-lab/forest-fire/",
+        "https://blakecaldwell.net/emergence-lab/echo-chambers/",
+        "https://blakecaldwell.net/emergence-lab/chladni-patterns/",
+        "https://blakecaldwell.net/emergence-lab/penguin-huddle/",
+        "https://blakecaldwell.net/emergence-lab/chemotaxis/",
+        "https://blakecaldwell.net/emergence-lab/bait-ball/",
+        "https://blakecaldwell.net/emergence-lab/rolling-swarm/",
+        "https://blakecaldwell.net/emergence-lab/braitenberg-vehicles/",
+        "https://blakecaldwell.net/emergence-lab/elementary-ca/",
+        "https://blakecaldwell.net/emergence-lab/rhythmic-applause/",
+        "https://blakecaldwell.net/emergence-lab/convection-cells/"
       ],
       mediaAlt: "Emergence Lab interactive browser simulation preview",
       hasPrev: true,
@@ -86,11 +139,11 @@ window.SITE_DATA = {
       ctaUrl: "https://blakecaldwell.net/emergence-lab/",
       repoUrl: "https://github.com/wblakecaldwell/emergence-lab",
       hood: {
-        summary: "Self-contained browser simulations built with pure HTML5 Canvas and vanilla ES modules—no frameworks, no bundler, no global coordinator.",
-        stack: ["HTML5 Canvas 2D", "Vanilla ES Modules", "Zero Build Step", "Chrome CDP + ffmpeg Previews"],
+        summary: "38 self-contained browser simulations organized into a Start Here + 5 Wings gallery with WebGL2 upgrades and Field Notes—no frameworks, no bundler, no global coordinator.",
+        stack: ["HTML5 Canvas 2D", "WebGL2", "Vanilla ES Modules", "Zero Build Step", "Chrome CDP + ffmpeg Previews"],
         pipeline: [
           { step: "Shared Simulation Shell", detail: "Each simulation lives in its own folder with a shared HUD (demo-shell.js) for live parameter sliders, pause/reset, and responsive canvas scaling." },
-          { step: "Pure Local Rules", detail: "Spans swarms & biology (Murmuration, Slime Mold, Ants), morphogenesis (Turing, Arrows, Leaf Venation), artificial life (Lenia, Particle Life), and physics (Sandpile, Ising, Traffic)." },
+          { step: "Pure Local Rules", detail: "Spans swarms & biology (Murmuration, Slime Mold, Bait Ball), morphogenesis (Turing, Snowflakes, Leaf Venation), artificial life (Lenia, NCA Lab), and physics (Chladni, Convection, Sandpile)." },
           { step: "Automated Preview Capture", detail: "A zero-dependency Chrome CDP + ffmpeg script records fresh PNG stills and animated GIF previews directly from each live simulation." }
         ],
         quirk: "None of the simulations have a global planner—every highway, rotating spiral galaxy, and 3D sky ribbon emerges purely from local math talking to immediate neighbors."
@@ -98,6 +151,8 @@ window.SITE_DATA = {
     },
     {
       id: "honeylight",
+      pinned: true,
+      domain: "games-sims",
       title: "Honeylight",
       tagline: "Live one short life as a honeybee. FPV-drone flight through a giant meadow.",
       blurb: "A browser game built in Three.js with zero build step. Fly out of the hive, gather nectar, dodge wasps with heat-buzzing, call your sisters, and explore a sunlit meadow at bee scale. Designed for desktop (mouse + keyboard, not mobile).",
@@ -121,6 +176,8 @@ window.SITE_DATA = {
     },
     {
       id: "fever-dreams",
+      pinned: true,
+      domain: "weird-media",
       title: "A Little Fever Dream Book",
       tagline: "Deadpan 1950s Golden Books starring cursed AI-invented high school seniors.",
       blurb: "A local 'writers' room' of AI agents pitches, writes, and critiques absurd children's stories, keeps characters on-model across every page, and can even turn a book into a voiced animated cartoon.",
@@ -146,6 +203,8 @@ window.SITE_DATA = {
     },
     {
       id: "place-sim",
+      pinned: true,
+      domain: "games-sims",
       title: "place-sim",
       tagline: "200 local AI factions fighting over a 2000×2000 pixel canvas for 6 hours.",
       blurb: "A 1:1 scale local simulation of Reddit's r/place. Emergent factions invent pixel art, form alliances, betray neighbors, and wage pixel wars—all compressed into 60fps 2K timelapses.",
@@ -170,6 +229,8 @@ window.SITE_DATA = {
     },
     {
       id: "meme-yearbook",
+      pinned: false,
+      domain: "weird-media",
       title: "Meme Valley High — Class of '25",
       tagline: "A completely real-looking high school yearbook for AI-invented meme characters.",
       blurb: "Pixel art kids, cursed 3D renders, notebook doodles, senior quotes, superlatives, and awkward studio backdrops—all generated locally and laid out like a real 1990s yearbook.",
@@ -208,8 +269,18 @@ window.SITE_DATA = {
     }
   ],
 
-  // Add a YouTube video ID (e.g. "dQw4w9WgXcQ") to youtubeId to enable click-to-play embeds
+  // First video is featured on the Front Page; the rest appear in the Screening Room strip.
   videos: [
+    {
+      id: "vid-kid-icarus",
+      title: "I Trained an AI to Play NES Kid Icarus Without Ever Letting It See the Game (Ep. 1)",
+      duration: "YOUTUBE",
+      tag: "RL EXPERIMENT",
+      thumb: "./assets/kid-icarus-ep1.jpg",
+      youtubeId: "Jcop0l_52lc",
+      relatedId: "kid-icarus-trainer",
+      note: "Training a local PyTorch RL policy purely on procedural gym levels—0% real stages—then dropping it blind into NES Kid Icarus Stage 1 & 2."
+    },
     {
       id: "vid-1",
       title: "I Removed Borders From My AI r/place Sim (#2)",
@@ -242,6 +313,7 @@ window.SITE_DATA = {
   household: [
     {
       id: "curbwatch",
+      domain: "life-learning",
       title: "curbwatch",
       oneLiner: "Checks if the garbage cans are out at the curb using a Nest cam and a local vision model.",
       tag: "AROUND THE HOUSE",
@@ -259,6 +331,7 @@ window.SITE_DATA = {
     },
     {
       id: "reading-log",
+      domain: "life-learning",
       title: "reading-log",
       oneLiner: "Photos of a handwritten reading journal → book database, catalog PDF, and 1:1 printable cover cutouts.",
       tag: "ANALOG + AI",
@@ -276,6 +349,7 @@ window.SITE_DATA = {
     },
     {
       id: "chordsight",
+      domain: "life-learning",
       title: "ChordSight",
       oneLiner: "Anki flashcard deck generator for learning piano chords and music theory intervals.",
       tag: "MUSIC",
@@ -297,9 +371,133 @@ window.SITE_DATA = {
 
   // Lab Entries (newest-first).
   // Statuses: "ACTIVE" | "BREWING" | "PROTOTYPE" | "ON ICE"
-  // Optional fields: updated, repo, thumb, thumbAlt, log ([{ date, text }]), tryUrl, tryLabel, repoUrl
+  // Optional fields: id, domain, kind, updated, repo, thumb, thumbAlt, log ([{ date, text }]), tryUrl, tryLabel, repoUrl, hood
   lab: [
     {
+      id: "footage-to-3d",
+      domain: "games-sims",
+      kind: "3D / Graphics",
+      status: "ACTIVE",
+      title: "footage-to-3d: Lake Bled From One Drone Video",
+      updated: "Dec 8",
+      repo: "wblakecaldwell/footage-to-3d",
+      thumb: "./assets/lake-bled-snow.gif",
+      thumbAlt: "Animated 3D Lake Bled twilight snow grand orbit reconstructed from a single drone video",
+      note: "Building interactive 3D scenes using only frames from a single video—no maps or outside photos. Lake Bled includes fly-by tours, time-of-day lighting, and weather toggles.",
+      tryUrl: "https://blakecaldwell.net/footage-to-3d/lake-bled/explore/?tour=grand_orbit&speed=3&time=19.65&weather=snow&panel=0",
+      tryLabel: "Fly Snowy Orbit ↗",
+      repoUrl: "https://github.com/wblakecaldwell/footage-to-3d",
+      hood: {
+        summary: "Reconstructs an interactive 3D Lake Bled scene strictly from frames of one drone video, paired with a Three.js explorer supporting fly-by tours, sky/time sliders, and dynamic snow/rain/mist weather.",
+        stack: ["Three.js", "Photogrammetry", "Gaussian Splats", "Shareable Tour Links", "Playwright Render Checks"],
+        pipeline: [
+          { step: "Video-Only Reconstruction", detail: "Extracts frames from a single drone clip and iterates across procedural Three.js, photogrammetry, Gaussian splats, and painted buildings." },
+          { step: "Atmospheric Explorer", detail: "Real-time sun angle, golden twilight reflections, falling snow/rain, and 7 seamlessly looping camera flights." },
+          { step: "Deep-Linkable Demos", detail: "URL parameters lock tour, speed, hour, weather, and HUD visibility so any mood can be shared directly." }
+        ],
+        quirk: "The demo link drops you straight into twilight (19:39) snow on the Grand Orbit—drag anywhere to break free and explore manually."
+      }
+    },
+    {
+      id: "kid-icarus-trainer",
+      domain: "games-sims",
+      kind: "RL / Game AI",
+      status: "ACTIVE",
+      title: "Kid Icarus Solver: Pure-Gym RL Policy",
+      updated: "Dec 8",
+      repo: "wblakecaldwell/kid-icarus-trainer",
+      thumb: "./assets/kid-icarus-vision.png",
+      thumbAlt: "Kid Icarus Solver blind Stage 1 run alongside live 18x16 model vision grid",
+      note: "Training a local PyTorch policy to play NES Kid Icarus using only procedural gym levels—0% real stages in training, tested blind on Stage 1 & 2. Just upgraded to MapExtractorV2 with side-room vision.",
+      tryUrl: "https://www.youtube.com/watch?v=Jcop0l_52lc",
+      tryLabel: "Watch Ep. 1 ↗",
+      repoUrl: "https://github.com/wblakecaldwell/kid-icarus-trainer",
+      hood: {
+        summary: "Local PyTorch reinforcement learning policy that trains exclusively on procedurally generated NES-style climbing gyms so it generalizes to real Kid Icarus stages completely blind.",
+        stack: ["PyTorch", "Procedural NES Gym", "MapExtractorV2", "18×16 World Grid", "Apple Silicon"],
+        pipeline: [
+          { step: "0% Real-Stage Training", detail: "Policy never sees a real Kid Icarus level during training—forcing general platforming, wrapping jumps, and enemy avoidance instead of route memorization." },
+          { step: "MapExtractorV2 Vision", detail: "Upgraded to obs_version 2 with an 18×16 egocentric world grid and side-room parity so the agent reads doors and wraparound edges." },
+          { step: "Blind Stage 1 & 2 Eval", detail: "Drops checkpoints directly into real NES Stage 1 and Stage 2 to measure genuine zero-shot transfer." }
+        ],
+        quirk: "Featured in Ep. 1 up in the Screening Room—watching an agent improvise its way up a level it has never seen is weirdly thrilling."
+      }
+    },
+    {
+      id: "project-council",
+      domain: "ai-tooling",
+      kind: "AI System",
+      status: "ACTIVE",
+      title: "Project Council: Weekly Vetted Hobby Pitches",
+      updated: "Dec 8",
+      repo: "wblakecaldwell/project-council",
+      thumb: "./assets/project-council-owls.gif",
+      thumbAlt: "Animated terminal parliament of owls running Project Council stages",
+      note: "A self-hosted council of AI roles running inside a locked macOS container VM—pitches ideas from your sources, checks prior art, tries to kill them, and leaves one vetted pitch a week.",
+      repoUrl: "https://github.com/wblakecaldwell/project-council",
+      hood: {
+        summary: "A multi-role council (Scouts, Generator, Gate, Critic, Muse, Canary, Judge, Pitch Writer) running inside Apple's container VM with an animated parliament-of-owls terminal UI.",
+        stack: ["Python", "Apple container VM", "Multi-Role Agents", "Prior-Art Search", "ANSI Terminal UI"],
+        pipeline: [
+          { step: "Scout & Generate", detail: "Gathers fresh sparks from configured sources and pitches candidate hobby builds tailored to your profile." },
+          { step: "Gate, Critic & Canary", detail: "Deterministic rules filter early misfits; Critic searches prior art and tries to kill every idea—plus a planted bad canary checks that the Critic is actually awake." },
+          { step: "Muse, Judge & Pitch", detail: "Muse mashes far-field sparks back into the pool, Judge scores survivors, and the winner lands as one crisp weekly pitch." }
+        ],
+        quirk: "The animated branch of ASCII owls in the terminal actually tracks every flying idea, gate bounce, red killed ✗, and golden winner ★ in real time."
+      }
+    },
+    {
+      id: "personal-memory",
+      domain: "ai-tooling",
+      kind: "AI System",
+      status: "ACTIVE",
+      title: "personal-memory: Local Markdown + Vector Vault",
+      updated: "Dec 8",
+      repo: "wblakecaldwell/personal-memory",
+      thumb: "./assets/personal-memory-console.png",
+      thumbAlt: "btop-style localhost web console for personal-memory vault",
+      note: "A three-tier private memory vault (Markdown + SQLite FTS5 + local Ollama embeddings over MCP) with a zero-dependency localhost TUI web console and SSH-only sync.",
+      repoUrl: "https://github.com/wblakecaldwell/personal-memory",
+      hood: {
+        summary: "Local-first memory system exposing hybrid lexical + vector search over MCP, backed by plain Markdown files, SQLite WAL/FTS5, Ollama nomic-embed-text, and a pure-stdlib btop-style web console.",
+        stack: ["Python Stdlib", "MCP Server", "SQLite FTS5 + WAL", "Ollama (nomic-embed-text)", "SSH-Only Git Sync"],
+        pipeline: [
+          { step: "3-Tier Markdown Vault", detail: "Human-readable Markdown atoms, daily logs, and open loops stay the source of truth—never locked in a proprietary cloud DB." },
+          { step: "Hybrid FTS5 + Vector Recall", detail: "Combines instant SQLite FTS5 keyword hits with local 768-dim Ollama embeddings and background deduplication/condensation." },
+          { step: "Strict Loopback Guardrails", detail: "Zero-dependency localhost console verifies loopback-only binding, vault permissions, and pre-push hooks that block accidental public pushes." }
+        ],
+        quirk: "Designed so every coding agent shares durable memory across sessions without a single byte leaving your own machines."
+      }
+    },
+    {
+      id: "anki-german-roots-first",
+      domain: "life-learning",
+      kind: "Learning / Anki",
+      status: "BREWING",
+      title: "German 5000: Roots-First Anki Deck",
+      updated: "Dec 5",
+      repo: "wblakecaldwell/anki-german-roots-first",
+      thumb: "./assets/anki-german-cards.png",
+      thumbAlt: "Side-by-side German 5000 Anki cards showing root word regieren before compound die Regierung",
+      note: "A 5,000-word German Anki deck (A1–B2, CC BY-SA 4.0) that always introduces root words at least 80 cards before their compounds, with 10,261 offline MP3s and local-AI memory hooks in progress.",
+      tryUrl: "https://github.com/wblakecaldwell/anki-german-roots-first/releases/latest",
+      tryLabel: "Download .apkg ↗",
+      repoUrl: "https://github.com/wblakecaldwell/anki-german-roots-first",
+      hood: {
+        summary: "Frequency-ordered A1–B2 German deck re-sorted so useful root words always arrive >= 80 cards before compounds built from them, complete with IPA, etymology, grammar tables, and offline audio.",
+        stack: ["Python", "Anki (.apkg)", "10,261 Offline MP3s", "Morphology Graph", "Local-AI Memory Hooks"],
+        pipeline: [
+          { step: "Roots-First Ordering", detail: "Promotes high-leverage roots (like regieren) ahead of high-frequency compounds (like die Regierung) so new words click immediately." },
+          { step: "Rich Offline Cards", detail: "Every card bundles native audio MP3s, IPA pronunciation, parts breakdown, etymology story, and example sentences." },
+          { step: "Memory Hooks (Brewing)", detail: "Adding optional local-AI mnemonics for stubborn false friends and irregular verbs." }
+        ],
+        quirk: "A natural sibling to ChordSight—turns messy language frequency lists into a deck that actually builds on itself."
+      }
+    },
+    {
+      id: "lab-honeylight",
+      domain: "games-sims",
+      kind: "3D Game WIP",
       status: "BREWING",
       title: "Honeylight: Drone Racetrack & New Levels",
       updated: "Nov 30",
@@ -310,6 +508,9 @@ window.SITE_DATA = {
       repoUrl: "https://github.com/wblakecaldwell/honeylight"
     },
     {
+      id: "lab-place-sim",
+      domain: "games-sims",
+      kind: "Simulation WIP",
       status: "BREWING",
       title: "place-sim: More Realistic Pixel-Placing Behavior",
       updated: "Nov 24",
@@ -318,16 +519,25 @@ window.SITE_DATA = {
       repoUrl: "https://github.com/wblakecaldwell/place-sim"
     },
     {
+      id: "lab-daily-games",
+      domain: "games-sims",
+      kind: "Teaser WIP",
       status: "PROTOTYPE",
       title: "NYT-Style Daily Games",
       note: "Cooking up bite-sized daily puzzles you can knock out with morning coffee—testing mechanics and daily share grids."
     },
     {
+      id: "lab-platformers",
+      domain: "games-sims",
+      kind: "Teaser WIP",
       status: "PROTOTYPE",
       title: "Retro 2D Platformers",
       note: "Building tight, tactile 2D platformer prototypes—chasing that snappy classic jump arc and pixel-crisp feel."
     },
     {
+      id: "lab-ltx",
+      domain: "weird-media",
+      kind: "Teaser WIP",
       status: "PROTOTYPE",
       title: "LTX-2.5 Animated Storybook Transitions",
       note: "Testing whether local image-to-video can animate 1950s storybook spreads without melting characters' faces on frame 14."
@@ -337,6 +547,7 @@ window.SITE_DATA = {
   workingWithAi: [
     {
       id: "pawl",
+      domain: "ai-tooling",
       title: "Pawl — A Forward-Only Ratchet for AI Coding Agents",
       tag: "TOOLING",
       summary: "A lightweight project template so coding agents move fast without sliding backward on decisions you already made. Exploration stays fast and messy; foundation rules get locked in by automated checks.",
@@ -353,7 +564,26 @@ window.SITE_DATA = {
       }
     },
     {
+      id: "git-safeguards",
+      domain: "ai-tooling",
+      title: "git-safeguards — A Machine-Wide Secret & PII Safety Net",
+      tag: "TOOLING",
+      summary: "Global git hooks and a Go CLI (`git safeguards check`) combining gitleaks with ~70 custom patterns to catch credentials, personal details, and accidental hook-tampering before anything leaves your laptop.",
+      repoUrl: "https://github.com/wblakecaldwell/git-safeguards",
+      hood: {
+        summary: "Runs globally on every commit and push across all local repos without per-repo setup, while still handing off to each repo's own hooks.",
+        stack: ["Go", "gitleaks", "Global Git Hooks", "Claude Code Guard"],
+        pipeline: [
+          { step: "Unpushed & Uncommitted Scan", detail: "Checks staged changes, unpushed commits on every branch, and even gitignored sensitive files sitting in the repo." },
+          { step: "Tamper Detection", detail: "Alerts if an agent or script alters global safeguards settings or tries to bypass hooks." },
+          { step: "Interactive Triage", detail: "Running `git safeguards` with no args opens a guided menu to fix, ignore, or inspect findings." }
+        ],
+        quirk: "Explicitly labeled 'Vibe Coded, no guarantees'—built as a seat belt to catch sloppy moments, not a magic shield."
+      }
+    },
+    {
       id: "local-notes",
+      domain: "ai-tooling",
       title: "Notes on Running Multi-Model Pipelines on Apple Silicon",
       tag: "FIELD NOTE",
       summary: "What's actually been working for me: on-demand model loading/unloading via LM Studio, pairing MLX image models with small specialist LoRAs, and knowing when classical CV (like ORB) beats a 30B VLM.",

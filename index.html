@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>blakecaldwell.net — Curiosities, Games &amp; Local AI Oddities</title>
-  <meta name="description" content="A sunny desk of oddities, browser games, 2K local AI simulations, and half-baked experiments built mostly on Apple Silicon." />
+  <title>blakecaldwell.net — Curiosities, Games &amp; Local AI Workbench</title>
+  <meta name="description" content="A sunny workbench of browser games, 3D reconstructions, local AI systems, useful tools, and live experiments built mostly on Apple Silicon." />
   <meta name="theme-color" content="#ffe066" />
   <link rel="canonical" href="https://blakecaldwell.net/" />
   <meta property="og:site_name" content="blakecaldwell.net" />
-  <meta property="og:title" content="blakecaldwell.net — Curiosities, Games &amp; Local AI Oddities" />
-  <meta property="og:description" content="Weird local AI experiments, browser games, and useful little tools by Blake." />
+  <meta property="og:title" content="blakecaldwell.net — Curiosities, Games &amp; Local AI Workbench" />
+  <meta property="og:description" content="Weird local AI experiments, browser games, RL agents, and useful little tools by Blake." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://blakecaldwell.net/" />
   <meta property="og:image" content="https://blakecaldwell.net/assets/og-image.jpg" />
@@ -18,8 +18,8 @@
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="blakecaldwell.net Curiosity Explorer — retro desktop showcase of Emergence Lab, Honeylight, Little Fever Dream Books, and local AI projects" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="blakecaldwell.net — Curiosities, Games &amp; Local AI Oddities" />
-  <meta name="twitter:description" content="Weird local AI experiments, browser games, and useful little tools by Blake." />
+  <meta name="twitter:title" content="blakecaldwell.net — Curiosities, Games &amp; Local AI Workbench" />
+  <meta name="twitter:description" content="Weird local AI experiments, browser games, RL agents, and useful little tools by Blake." />
   <meta name="twitter:image" content="https://blakecaldwell.net/assets/og-image.jpg" />
   <meta name="twitter:image:alt" content="blakecaldwell.net Curiosity Explorer retro desktop showcase" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='2' y='2' width='28' height='28' fill='%23ffe066' stroke='%231a1a1a' stroke-width='3'/><text x='16' y='22' text-anchor='middle' font-family='monospace' font-weight='bold' font-size='16' fill='%231a1a1a'>B</text></svg>" />
@@ -29,27 +29,34 @@
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <div class="menubar">
+  <header class="menubar">
     <div class="menu-left">
       <a class="os-logo" href="./">BLAKECALDWELL.NET</a>
       <span class="menu-sub">LOCAL AI WORKBENCH · APPLE SILICON</span>
     </div>
+    <nav class="menu-nav" aria-label="Jump to section">
+      <a class="nav-pill" href="#desk">Desk</a>
+      <a class="nav-pill" href="#lab">The Lab</a>
+      <a class="nav-pill" href="#videos">Videos</a>
+      <a class="nav-pill" href="#index">All Projects</a>
+    </nav>
     <button class="mystery-btn" id="rockBtn" type="button">🪨 Turn Over a Random Rock</button>
-  </div>
+  </header>
 
   <main class="wrap">
-    <div class="window">
+    <!-- ZONE 1: FRONT PAGE — HERO, FEATURED VIDEO & PINNED DESK -->
+    <section class="window" id="desk" aria-label="Front Page Workbench">
       <div class="titlebar">
         <div class="dots"><span class="dot r"></span><span class="dot"></span><span class="dot g"></span></div>
-        <span>CURIOSITY_EXPLORER.APP</span>
-        <span>v2026</span>
+        <span>WORKBENCH.APP</span>
+        <span id="totalBadge">v2026</span>
       </div>
 
       <div class="win-body">
         <div class="intro">
           <div>
-            <h1>ODDITIES, GAMES &amp; LOCAL AI TOYS</h1>
-            <p>A sunny little desk of things built with local models, Three.js, and questionable amounts of enthusiasm. Poke through the folders below—every item has an <strong>Inspector</strong> if you want to see under the hood.</p>
+            <h1>ODDITIES, GAMES &amp; LOCAL AI WORKBENCH</h1>
+            <p>A sunny desk of browser games, 3D experiments, local-AI systems, and everyday tools built mostly on Apple Silicon. Playable highlights sit up top, live builds are in <strong>The Lab</strong>, and the full filterable catalog is below—every project has an <strong>Inspector</strong> to peek under the hood.</p>
           </div>
           <aside class="info-card">
             <div><strong>by:</strong> Blake</div>
@@ -57,38 +64,66 @@
             <div><strong>code:</strong> <a href="https://github.com/wblakecaldwell" target="_blank" rel="noopener">github ↗</a></div>
           </aside>
         </div>
-      </div>
 
-      <div class="folder-tabs" role="tablist">
-        <button class="ftab active" role="tab" aria-selected="true" data-pane="curiosities">📁 Curiosities (<span id="cnt-curiosities"></span>)</button>
-        <button class="ftab" role="tab" aria-selected="false" data-pane="watch">📺 Screening Room (<span id="cnt-watch"></span>)</button>
-        <button class="ftab" role="tab" aria-selected="false" data-pane="lab">🦺 The Lab — WIP (<span id="cnt-lab"></span>)</button>
-        <button class="ftab" role="tab" aria-selected="false" data-pane="working-with-ai">🧰 Working With AI (<span id="cnt-ai"></span>)</button>
-      </div>
+        <div id="featuredVideo" class="feat-video-wrap"></div>
 
-      <section class="pane active" id="pane-curiosities" role="tabpanel">
-        <div class="desk-grid" id="dGrid"></div>
-        <div class="sub-divider">AROUND THE HOUSE // USEFUL LITTLE TOOLS</div>
-        <div class="mini-row" id="mRow"></div>
-      </section>
-
-      <section class="pane" id="pane-watch" role="tabpanel">
-        <div class="vgrid" id="vGrid"></div>
-      </section>
-
-      <section class="pane" id="pane-lab" role="tabpanel">
-        <div class="lab-banner">
-          <span>⚠ SAFETY GEAR REQUIRED — Half-baked prototypes, experiments in progress, and things that might still catch fire.</span>
-          <span class="lab-updated" id="labUpdated"></span>
+        <div class="section-head">
+          <span>★ ON THE DESK // PLAYABLE &amp; VISUAL</span>
+          <span class="section-meta" id="deskCount"></span>
         </div>
-        <div class="lab-grid" id="lRow"></div>
-      </section>
+        <div class="desk-grid" id="dGrid"></div>
+      </div>
+    </section>
 
-      <section class="pane" id="pane-working-with-ai" role="tabpanel">
-        <p class="ai-intro">Not a manifesto—just tooling and patterns that have actually been working for me.</p>
-        <div class="desk-grid" id="wGrid"></div>
-      </section>
-    </div>
+    <!-- ZONE 2: ACTIVE IN THE LAB -->
+    <section class="window" id="lab" aria-label="The Lab — Work in Progress">
+      <div class="titlebar lab-titlebar">
+        <span>🦺 IN THE LAB // ACTIVE &amp; BREWING (<span id="cnt-lab-active"></span>)</span>
+        <span class="lab-updated" id="labUpdated"></span>
+      </div>
+
+      <div class="win-body">
+        <div class="lab-banner">
+          <span>⚠ SAFETY GEAR REQUIRED — Active builds, half-baked prototypes, and experiments that might still catch fire.</span>
+        </div>
+
+        <div class="lab-grid" id="labActiveGrid"></div>
+
+        <div class="sub-divider" id="labBrewingHead">BREWING // IN PROGRESS</div>
+        <div class="lab-brewing-grid" id="labBrewingGrid"></div>
+
+        <div class="proto-wrap" id="labProtoWrap">
+          <button class="rbtn proto-toggle" id="protoToggle" type="button" aria-expanded="false"></button>
+          <div class="proto-grid" id="labProtoGrid" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ZONE 3: SCREENING ROOM -->
+    <section class="window" id="videos" aria-label="Screening Room">
+      <div class="titlebar coral-titlebar">
+        <span>📺 MORE FROM THE SCREENING ROOM</span>
+        <span id="cnt-watch"></span>
+      </div>
+
+      <div class="win-body">
+        <div class="vgrid" id="vGrid"></div>
+      </div>
+    </section>
+
+    <!-- ZONE 4: FULL PROJECT INDEX -->
+    <section class="window" id="index" aria-label="Full Project Index">
+      <div class="titlebar mint-titlebar">
+        <span>🗂 FULL PROJECT INDEX (<span id="cnt-index"></span>)</span>
+        <span>Working With AI · Around the House · All Repos</span>
+      </div>
+
+      <div class="win-body">
+        <p class="index-intro">Not everything fits under "curiosities"—filter the full shelf below across games, AI coding guardrails, household utilities, learning decks, and Lab WIPs.</p>
+        <div class="idx-filters" id="idxFilters" role="tablist" aria-label="Filter projects"></div>
+        <div class="idx-list" id="idxList"></div>
+      </div>
+    </section>
 
     <footer class="status-foot">
       <span>STATUS: ALL LOCAL SYSTEMS NOMINAL · MADE BY BLAKE</span>
