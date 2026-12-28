@@ -3,153 +3,140 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>blakecaldwell.net — Curiosities, Games &amp; Local AI Workbench</title>
-  <meta name="description" content="A sunny workbench of browser games, 3D reconstructions, local AI systems, useful tools, and live experiments built mostly on Apple Silicon." />
-  <meta name="theme-color" content="#ffe066" />
+  <title>blakecaldwell.net — Curiosities, Games &amp; AI Workbench</title>
+  <meta name="description" content="A dark bioluminescent workbench of interactive browser simulations, 3D reconstructions, RL agents, AI systems, and everyday tools built with frontier AI and Apple Silicon." />
+  <meta name="theme-color" content="#050911" />
   <link rel="canonical" href="https://blakecaldwell.net/" />
   <meta property="og:site_name" content="blakecaldwell.net" />
-  <meta property="og:title" content="blakecaldwell.net — Curiosities, Games &amp; Local AI Workbench" />
-  <meta property="og:description" content="Weird local AI experiments, browser games, RL agents, and useful little tools by Blake." />
+  <meta property="og:title" content="blakecaldwell.net — Curiosities, Games &amp; AI Workbench" />
+  <meta property="og:description" content="Interactive simulations, browser games, RL agents, weird AI experiments, and useful little tools by Blake." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://blakecaldwell.net/" />
   <meta property="og:image" content="https://blakecaldwell.net/assets/og-image.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="blakecaldwell.net Curiosity Explorer — retro desktop showcase of Emergence Lab, Honeylight, Little Fever Dream Books, and local AI projects" />
+  <meta property="og:image:alt" content="blakecaldwell.net — interactive showcase of Emergence Lab, Kid Icarus Solver, Honeylight, Fever Dream Books, and AI projects" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="blakecaldwell.net — Curiosities, Games &amp; Local AI Workbench" />
-  <meta name="twitter:description" content="Weird local AI experiments, browser games, RL agents, and useful little tools by Blake." />
+  <meta name="twitter:title" content="blakecaldwell.net — Curiosities, Games &amp; AI Workbench" />
+  <meta name="twitter:description" content="Interactive simulations, browser games, RL agents, weird AI experiments, and useful little tools by Blake." />
   <meta name="twitter:image" content="https://blakecaldwell.net/assets/og-image.jpg" />
-  <meta name="twitter:image:alt" content="blakecaldwell.net Curiosity Explorer retro desktop showcase" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='2' y='2' width='28' height='28' fill='%23ffe066' stroke='%231a1a1a' stroke-width='3'/><text x='16' y='22' text-anchor='middle' font-family='monospace' font-weight='bold' font-size='16' fill='%231a1a1a'>B</text></svg>" />
+  <meta name="twitter:image:alt" content="blakecaldwell.net — interactive AI &amp; simulation workbench" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='2' y='2' width='28' height='28' rx='7' fill='%2307111e' stroke='%2334d399' stroke-width='2.5'/><text x='16' y='22' text-anchor='middle' font-family='monospace' font-weight='bold' font-size='16' fill='%236ee7b7'>B</text></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Silkscreen:wght@400;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <header class="menubar">
-    <div class="menu-left">
-      <a class="os-logo" href="./">BLAKECALDWELL.NET</a>
-      <span class="menu-sub">LOCAL AI WORKBENCH · APPLE SILICON</span>
-    </div>
-    <nav class="menu-nav" aria-label="Jump to section">
-      <a class="nav-pill" href="#desk">Desk</a>
-      <a class="nav-pill" href="#lab">The Lab</a>
-      <a class="nav-pill" href="#videos">Videos</a>
-      <a class="nav-pill" href="#index">All Projects</a>
-    </nav>
-    <button class="mystery-btn" id="rockBtn" type="button">🪨 Turn Over a Random Rock</button>
-  </header>
+  <canvas id="ambientCanvas" aria-hidden="true"></canvas>
 
-  <main class="wrap">
-    <!-- ZONE 1: FRONT PAGE — HERO, FEATURED VIDEO & PINNED DESK -->
-    <section class="window" id="desk" aria-label="Front Page Workbench">
-      <div class="titlebar">
-        <div class="dots"><span class="dot r"></span><span class="dot"></span><span class="dot g"></span></div>
-        <span>WORKBENCH.APP</span>
-        <span id="totalBadge">v2026</span>
-      </div>
+  <div class="site-layer">
+    <div class="wrap">
+      <!-- Top Navigation Marquee -->
+      <header class="marquee" id="desk">
+        <div class="marquee-left">
+          <a class="brand" href="./">
+            <span class="brand-orb" aria-hidden="true"></span>
+            <span>blakecaldwell.net</span>
+          </a>
+          <span class="chip emerald">FRONTIER AI + APPLE SILICON</span>
+        </div>
 
-      <div class="win-body">
-        <div class="intro">
-          <div>
-            <h1>ODDITIES, GAMES &amp; LOCAL AI WORKBENCH</h1>
-            <p>A sunny desk of browser games, 3D experiments, local-AI systems, and everyday tools built mostly on Apple Silicon. Playable highlights sit up top, live builds are in <strong>The Lab</strong>, and the full filterable catalog is below—every project has an <strong>Inspector</strong> to peek under the hood.</p>
+        <nav class="marquee-nav" aria-label="Jump to section">
+          <a href="#lab">The Lab</a>
+          <a href="#constellation">Vector Map</a>
+          <a href="#videos">Screening Room</a>
+          <a href="#index">Tools &amp; Oddities</a>
+        </nav>
+
+        <div class="marquee-right">
+          <div class="sim-toggle" role="group" aria-label="Ambient background simulation">
+            <button class="on" data-amb="fireflies" type="button">✨ Fireflies</button>
+            <button data-amb="boids" type="button">🕊 Starlings</button>
+            <button data-amb="off" type="button">Still</button>
           </div>
-          <aside class="info-card">
-            <div><strong>by:</strong> Blake</div>
-            <div><strong>cloud APIs:</strong> mostly 0</div>
-            <div><strong>code:</strong> <a href="https://github.com/wblakecaldwell" target="_blank" rel="noopener">github ↗</a></div>
-          </aside>
+          <button class="btn sm amber" id="rockBtn" type="button">🎲 Surprise Me</button>
+        </div>
+      </header>
+
+      <!-- Hero Wonder Cabinet (Interactive Monitor + 6-Cover-Art Dock) -->
+      <section class="cabinet" id="heroCabinet" aria-label="Featured Interactive Showcase">
+        <div class="stage-grid">
+          <div class="monitor" id="heroMonitor"></div>
+          <div class="stage-info" id="heroInfo"></div>
+        </div>
+        <div class="dock" id="heroDock" role="tablist" aria-label="Select featured exhibit"></div>
+      </section>
+
+      <!-- Zone 1: Active in The Lab -->
+      <section id="lab" aria-label="Active in The Lab">
+        <div class="sec-title">
+          <div>
+            <h2>Active in The Lab</h2>
+            <p>Live builds, motion previews, and dated lab notes—built with frontier AI and local silicon.</p>
+          </div>
+          <span class="chip cyan" id="labUpdated"></span>
         </div>
 
-        <div id="featuredVideo" class="feat-video-wrap"></div>
+        <div id="progressionBand"></div>
+        <div class="exhibits-2" id="labGrid" style="margin-top:18px;"></div>
 
-        <div class="section-head">
-          <span>★ ON THE DESK // PLAYABLE &amp; VISUAL</span>
-          <span class="section-meta" id="deskCount"></span>
+        <div class="proto-drawer" id="protoDrawer">
+          <button class="btn sm" id="protoToggle" type="button" aria-expanded="false"></button>
+          <div class="exhibits-2" id="protoGrid" hidden style="margin-top:14px;"></div>
         </div>
-        <div class="desk-grid" id="dGrid"></div>
-      </div>
-    </section>
+      </section>
 
-    <!-- ZONE 2: ACTIVE IN THE LAB -->
-    <section class="window" id="lab" aria-label="The Lab — Work in Progress">
-      <div class="titlebar lab-titlebar">
-        <span>🦺 IN THE LAB // ACTIVE &amp; BREWING (<span id="cnt-lab-active"></span>)</span>
-        <span class="lab-updated" id="labUpdated"></span>
-      </div>
-
-      <div class="win-body">
-        <div class="lab-banner">
-          <span>⚠ SAFETY GEAR REQUIRED — Active builds, half-baked prototypes, and experiments that might still catch fire.</span>
+      <!-- Zone 2: Public Vector Neighborhood Constellation -->
+      <section id="constellation" aria-label="Public Project Vector Map">
+        <div class="sec-title">
+          <div>
+            <h2>Explore the Public Vector Neighborhood</h2>
+            <p>14 public repositories embedded locally with Ollama nomic-embed-text—click any star to hop across related builds.</p>
+          </div>
+          <span class="chip emerald">ZERO PRIVATE VAULT DATA</span>
         </div>
+        <div class="vec-band" id="vecBand"></div>
+      </section>
 
-        <div class="lab-grid" id="labActiveGrid"></div>
-
-        <div class="sub-divider" id="labBrewingHead">BREWING // IN PROGRESS</div>
-        <div class="lab-brewing-grid" id="labBrewingGrid"></div>
-
-        <div class="proto-wrap" id="labProtoWrap">
-          <button class="rbtn proto-toggle" id="protoToggle" type="button" aria-expanded="false"></button>
-          <div class="proto-grid" id="labProtoGrid" hidden></div>
+      <!-- Zone 3: Screening Room -->
+      <section id="videos" aria-label="Screening Room">
+        <div class="sec-title">
+          <div>
+            <h2>Screening Room</h2>
+            <p>Devlogs, blind RL runs, and weird AI experiments—click any screen to watch inline.</p>
+          </div>
+          <span class="chip pink" id="cntWatch"></span>
         </div>
-      </div>
-    </section>
+        <div class="exhibits-3" id="videoGrid"></div>
+      </section>
 
-    <!-- ZONE 3: SCREENING ROOM -->
-    <section class="window" id="videos" aria-label="Screening Room">
-      <div class="titlebar coral-titlebar">
-        <span>📺 MORE FROM THE SCREENING ROOM</span>
-        <span id="cnt-watch"></span>
-      </div>
-
-      <div class="win-body">
-        <div class="vgrid" id="vGrid"></div>
-      </div>
-    </section>
-
-    <!-- ZONE 4: FULL PROJECT INDEX -->
-    <section class="window" id="index" aria-label="Full Project Index">
-      <div class="titlebar mint-titlebar">
-        <span>🗂 FULL PROJECT INDEX (<span id="cnt-index"></span>)</span>
-        <span>Working With AI · Around the House · All Repos</span>
-      </div>
-
-      <div class="win-body">
-        <p class="index-intro">Not everything fits under "curiosities"—filter the full shelf below across games, AI coding guardrails, household utilities, learning decks, and Lab WIPs.</p>
-        <div class="idx-filters" id="idxFilters" role="tablist" aria-label="Filter projects"></div>
-        <div class="idx-list" id="idxList"></div>
-      </div>
-    </section>
-
-    <footer class="status-foot">
-      <span>STATUS: ALL LOCAL SYSTEMS NOMINAL · MADE BY BLAKE</span>
-      <span>ARCHIVE: <a href="https://blakecaldwell.net/before-times/">THE BEFORE TIMES (2015–2020)</a> — when we typed code by hand</span>
-    </footer>
-  </main>
-
-  <!-- Retro Inspector Window Modal -->
-  <div class="insp-bg" id="iBg" aria-hidden="true">
-    <div class="insp-win" role="dialog" aria-modal="true" aria-labelledby="iTitle">
-      <div class="insp-bar">
-        <span>🔧 INSPECTOR // UNDER THE HOOD</span>
-        <button class="rbtn close-btn" id="iClose" type="button" aria-label="Close inspector">✕</button>
-      </div>
-      <div class="insp-body">
-        <h2 id="iTitle"></h2>
-        <p id="iSummary" class="insp-summary"></p>
-        <div class="istack" id="iStack"></div>
-        <div id="iProg" class="iprog" hidden></div>
-        <div id="iMemGraph" class="imem" hidden></div>
-        <div id="iPipe" class="ipipe"></div>
-        <div id="iQuirk" class="iquirk"></div>
-        <div id="iRepoWrap">
-          <a class="rbtn repo-btn" id="iRepo" href="#" target="_blank" rel="noopener">Open Source on GitHub ↗</a>
+      <!-- Zone 4: Tools, Household & Oddities -->
+      <section id="index" aria-label="Tools, Household and Strange Prototypes">
+        <div class="sec-title">
+          <div>
+            <h2>Tools, Household &amp; Strange Prototypes</h2>
+            <p>Coding guardrails, household utilities, oddities, and the weekly Project Council pick.</p>
+          </div>
+          <a class="btn sm" href="https://github.com/wblakecaldwell" target="_blank" rel="noopener">All Repos on GitHub ↗</a>
         </div>
-      </div>
+        <div class="exhibits-2" id="toolsGrid"></div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="site-foot">
+        <span>MADE BY BLAKE · <a href="https://github.com/wblakecaldwell" target="_blank" rel="noopener">GITHUB ↗</a></span>
+        <span>ARCHIVE: <a href="https://blakecaldwell.net/before-times/">THE BEFORE TIMES (2015–2020)</a> — when we typed code by hand</span>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Rich Visual Story Sheet Modal -->
+  <div class="story-overlay" id="storyOverlay" aria-hidden="true">
+    <div class="story-sheet" role="dialog" aria-modal="true" aria-labelledby="storyTitle">
+      <div class="story-hero" id="storyHero"></div>
+      <div class="story-body" id="storyBody"></div>
     </div>
   </div>
 

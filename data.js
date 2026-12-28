@@ -438,7 +438,7 @@ window.SITE_DATA = {
       repo: "wblakecaldwell/kid-icarus-trainer",
       thumb: "./assets/kid-icarus-vision.png",
       thumbAlt: "Kid Icarus Solver blind Stage 1 run alongside live 18x16 model vision grid",
-      note: "Training a local PyTorch policy to play NES Kid Icarus using only procedural gym levels—0% real stages in training, tested blind across Worlds 1–3. Champion 169 now clears Stage 1-1 and Overworld 2-1 blind, while obs_v11 adds 1.6s of temporal memory for Stage 1-2.",
+      note: "Training a PyTorch policy on Apple Silicon to play NES Kid Icarus using only procedural gym levels—0% real stages in training, tested blind across Worlds 1–3. Champion 169 now clears Stage 1-1 and Overworld 2-1 blind, while obs_v11 adds 1.6s of temporal memory for Stage 1-2. Planned, managed, and documented as YouTube episodes with frontier AI (Antigravity).",
       log: [
         { date: "Dec 27", text: "Promoted Champion 169 (obs_v10 tri-mode experts, 6/120 blind Stage 2-1 clears, 22/150 noisy Stage 1-1 clears) and landed obs_v11 causal temporal memory for Stage 1-2." },
         { date: "Dec 21", text: "Wired Wave Arena into Pure-Gym training and built an idle-aware macOS menu bar trainer that pauses whenever you use the Mac." },
@@ -448,8 +448,8 @@ window.SITE_DATA = {
       tryLabel: "Watch Ep. 4 ↗",
       repoUrl: "https://github.com/wblakecaldwell/kid-icarus-trainer",
       hood: {
-        summary: "Local PyTorch reinforcement learning policy trained exclusively on procedurally generated NES-style gyms (0% real stages) so it generalizes blind across Underworld, Fortress, and Overworld stages on Apple Silicon.",
-        stack: ["PyTorch", "Procedural NES Gym", "obs_v10 / obs_v11", "Tri-Mode Experts", "Apple Silicon"],
+        summary: "PyTorch reinforcement learning policy trained on Apple Silicon exclusively on procedurally generated NES-style gyms (0% real stages) so it generalizes blind across Underworld, Fortress, and Overworld stages—with experiment planning, analysis, and YouTube devlogs built with frontier AI (Antigravity).",
+        stack: ["PyTorch", "Procedural NES Gym", "obs_v10 / obs_v11", "Tri-Mode Experts", "Apple Silicon + Antigravity"],
         progression: {
           heading: "0% Real-Stages Blind-Climb Arc (Ep. 1 → Ep. 4)",
           steps: [
