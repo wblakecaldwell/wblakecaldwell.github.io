@@ -1,0 +1,414 @@
+{
+  "generated_at": "2026-12-28T14:27:28+00:00",
+  "model": "nomic-embed-text",
+  "source": "public-allowlist-only",
+  "node_count": 14,
+  "nodes": [
+    {
+      "id": "emergence-lab",
+      "siteId": "emergence-lab",
+      "repo": "wblakecaldwell/emergence-lab",
+      "title": "Emergence Lab",
+      "domain": "games-sims",
+      "summary": "38 interactive zero-dependency HTML5 Canvas & WebGL2 simulations where simple local rules produce emergent patterns.",
+      "repoUrl": "https://github.com/wblakecaldwell/emergence-lab",
+      "x": 0.3201,
+      "y": 0.06,
+      "neighbors": [
+        {
+          "id": "honeylight",
+          "score": 0.72
+        },
+        {
+          "id": "footage-to-3d",
+          "score": 0.707
+        },
+        {
+          "id": "place-sim",
+          "score": 0.705
+        },
+        {
+          "id": "weird-ai",
+          "score": 0.661
+        }
+      ]
+    },
+    {
+      "id": "kid-icarus-trainer",
+      "siteId": "kid-icarus-trainer",
+      "repo": "wblakecaldwell/kid-icarus-trainer",
+      "title": "Kid Icarus Solver",
+      "domain": "games-sims",
+      "summary": "Local PyTorch RL policy trained purely on procedural gyms (0% real stages) and tested blind across NES Kid Icarus worlds.",
+      "repoUrl": "https://github.com/wblakecaldwell/kid-icarus-trainer",
+      "x": 0.3279,
+      "y": 0.2067,
+      "neighbors": [
+        {
+          "id": "honeylight",
+          "score": 0.648
+        },
+        {
+          "id": "footage-to-3d",
+          "score": 0.646
+        },
+        {
+          "id": "place-sim",
+          "score": 0.645
+        },
+        {
+          "id": "emergence-lab",
+          "score": 0.641
+        }
+      ]
+    },
+    {
+      "id": "pawl",
+      "siteId": "pawl",
+      "repo": "wblakecaldwell/pawl",
+      "title": "Pawl",
+      "domain": "ai-tooling",
+      "summary": "Forward-only ratchet template for AI coding agents using CONTRACT.md, AGENTS.md, MADR decisions, and automated checks.",
+      "repoUrl": "https://github.com/wblakecaldwell/pawl",
+      "x": 0.1907,
+      "y": 0.7139,
+      "neighbors": [
+        {
+          "id": "project-council",
+          "score": 0.749
+        },
+        {
+          "id": "personal-memory",
+          "score": 0.725
+        },
+        {
+          "id": "git-safeguards",
+          "score": 0.718
+        },
+        {
+          "id": "reading-log",
+          "score": 0.69
+        }
+      ]
+    },
+    {
+      "id": "project-council",
+      "siteId": "project-council",
+      "repo": "wblakecaldwell/project-council",
+      "title": "Project Council",
+      "domain": "ai-tooling",
+      "summary": "Self-hosted multi-role AI council in a locked macOS container VM that scouts, critiques, and delivers one vetted hobby pitch a week.",
+      "repoUrl": "https://github.com/wblakecaldwell/project-council",
+      "x": 0.06,
+      "y": 0.4795,
+      "neighbors": [
+        {
+          "id": "pawl",
+          "score": 0.749
+        },
+        {
+          "id": "place-sim",
+          "score": 0.71
+        },
+        {
+          "id": "personal-memory",
+          "score": 0.7
+        },
+        {
+          "id": "weird-ai",
+          "score": 0.694
+        }
+      ]
+    },
+    {
+      "id": "personal-memory",
+      "siteId": "personal-memory",
+      "repo": "wblakecaldwell/personal-memory",
+      "title": "personal-memory",
+      "domain": "ai-tooling",
+      "summary": "Three-tier local Markdown + SQLite FTS5 + Ollama vector memory vault over MCP with a localhost btop-style web console.",
+      "repoUrl": "https://github.com/wblakecaldwell/personal-memory",
+      "x": 0.0799,
+      "y": 0.7068,
+      "neighbors": [
+        {
+          "id": "git-safeguards",
+          "score": 0.742
+        },
+        {
+          "id": "pawl",
+          "score": 0.725
+        },
+        {
+          "id": "place-sim",
+          "score": 0.714
+        },
+        {
+          "id": "reading-log",
+          "score": 0.708
+        }
+      ]
+    },
+    {
+      "id": "weird-ai",
+      "siteId": "fever-dreams",
+      "repo": "wblakecaldwell/weird-ai",
+      "title": "weird-ai",
+      "domain": "weird-media",
+      "summary": "100% local multi-model creative pipelines for deadpan 1950s fever-dream storybooks, animated shorts, and Meme Valley High yearbooks.",
+      "repoUrl": "https://github.com/wblakecaldwell/weird-ai",
+      "x": 0.2828,
+      "y": 0.3133,
+      "neighbors": [
+        {
+          "id": "project-council",
+          "score": 0.694
+        },
+        {
+          "id": "emergence-lab",
+          "score": 0.661
+        },
+        {
+          "id": "pawl",
+          "score": 0.658
+        },
+        {
+          "id": "honeylight",
+          "score": 0.654
+        }
+      ]
+    },
+    {
+      "id": "honeylight",
+      "siteId": "honeylight",
+      "repo": "wblakecaldwell/honeylight",
+      "title": "Honeylight",
+      "domain": "games-sims",
+      "summary": "Zero-build Three.js browser game where you fly a honeybee like an FPV drone through a giant meadow, guarded by visual QA.",
+      "repoUrl": "https://github.com/wblakecaldwell/honeylight",
+      "x": 0.3326,
+      "y": 0.1231,
+      "neighbors": [
+        {
+          "id": "emergence-lab",
+          "score": 0.72
+        },
+        {
+          "id": "footage-to-3d",
+          "score": 0.698
+        },
+        {
+          "id": "project-council",
+          "score": 0.676
+        },
+        {
+          "id": "place-sim",
+          "score": 0.668
+        }
+      ]
+    },
+    {
+      "id": "footage-to-3d",
+      "siteId": "footage-to-3d",
+      "repo": "wblakecaldwell/footage-to-3d",
+      "title": "footage-to-3d",
+      "domain": "games-sims",
+      "summary": "Reconstructs interactive 3D scenes like Lake Bled strictly from frames of a single drone video, with time-of-day and weather controls.",
+      "repoUrl": "https://github.com/wblakecaldwell/footage-to-3d",
+      "x": 0.2202,
+      "y": 0.1126,
+      "neighbors": [
+        {
+          "id": "emergence-lab",
+          "score": 0.707
+        },
+        {
+          "id": "honeylight",
+          "score": 0.698
+        },
+        {
+          "id": "curbwatch",
+          "score": 0.687
+        },
+        {
+          "id": "place-sim",
+          "score": 0.679
+        }
+      ]
+    },
+    {
+      "id": "anki-german-roots-first",
+      "siteId": "anki-german-roots-first",
+      "repo": "wblakecaldwell/anki-german-roots-first",
+      "title": "German 5000 Anki",
+      "domain": "life-learning",
+      "summary": "5,000-word German Anki deck (A1\u2013B2) that introduces root words before compounds, with 10,261 offline MP3s and etymology.",
+      "repoUrl": "https://github.com/wblakecaldwell/anki-german-roots-first",
+      "x": 0.8956,
+      "y": 0.537,
+      "neighbors": [
+        {
+          "id": "ChordSight",
+          "score": 0.703
+        },
+        {
+          "id": "reading-log",
+          "score": 0.638
+        },
+        {
+          "id": "personal-memory",
+          "score": 0.62
+        },
+        {
+          "id": "pawl",
+          "score": 0.612
+        }
+      ]
+    },
+    {
+      "id": "place-sim",
+      "siteId": "place-sim",
+      "repo": "wblakecaldwell/place-sim",
+      "title": "place-sim",
+      "domain": "games-sims",
+      "summary": "1:1 local Apple Silicon simulation of Reddit's r/place with 200 AI factions, GPU citizen policies, MLX pixel art, and VLM diplomacy.",
+      "repoUrl": "https://github.com/wblakecaldwell/place-sim",
+      "x": 0.08,
+      "y": 0.1843,
+      "neighbors": [
+        {
+          "id": "personal-memory",
+          "score": 0.714
+        },
+        {
+          "id": "project-council",
+          "score": 0.71
+        },
+        {
+          "id": "emergence-lab",
+          "score": 0.705
+        },
+        {
+          "id": "footage-to-3d",
+          "score": 0.679
+        }
+      ]
+    },
+    {
+      "id": "curbwatch",
+      "siteId": "curbwatch",
+      "repo": "wblakecaldwell/curbwatch",
+      "title": "curbwatch",
+      "domain": "life-learning",
+      "summary": "Checks if garbage cans are at the curb using a Nest cam, OpenCV ORB drift alignment, and an on-demand local vision model.",
+      "repoUrl": "https://github.com/wblakecaldwell/curbwatch",
+      "x": 0.1337,
+      "y": 0.4159,
+      "neighbors": [
+        {
+          "id": "footage-to-3d",
+          "score": 0.687
+        },
+        {
+          "id": "personal-memory",
+          "score": 0.679
+        },
+        {
+          "id": "reading-log",
+          "score": 0.654
+        },
+        {
+          "id": "place-sim",
+          "score": 0.643
+        }
+      ]
+    },
+    {
+      "id": "reading-log",
+      "siteId": "reading-log",
+      "repo": "wblakecaldwell/reading-log",
+      "title": "reading-log",
+      "domain": "life-learning",
+      "summary": "Turns photos of a handwritten reading notebook into a structured book catalog and 1:1 printable cover cutouts.",
+      "repoUrl": "https://github.com/wblakecaldwell/reading-log",
+      "x": 0.4223,
+      "y": 0.6635,
+      "neighbors": [
+        {
+          "id": "personal-memory",
+          "score": 0.708
+        },
+        {
+          "id": "pawl",
+          "score": 0.69
+        },
+        {
+          "id": "footage-to-3d",
+          "score": 0.679
+        },
+        {
+          "id": "git-safeguards",
+          "score": 0.675
+        }
+      ]
+    },
+    {
+      "id": "ChordSight",
+      "siteId": "chordsight",
+      "repo": "wblakecaldwell/ChordSight",
+      "title": "ChordSight",
+      "domain": "life-learning",
+      "summary": "Python Anki flashcard deck generator for piano chord voicings, inversions, and music theory intervals across all 12 keys.",
+      "repoUrl": "https://github.com/wblakecaldwell/ChordSight",
+      "x": 0.94,
+      "y": 0.5001,
+      "neighbors": [
+        {
+          "id": "anki-german-roots-first",
+          "score": 0.703
+        },
+        {
+          "id": "reading-log",
+          "score": 0.659
+        },
+        {
+          "id": "honeylight",
+          "score": 0.642
+        },
+        {
+          "id": "pawl",
+          "score": 0.624
+        }
+      ]
+    },
+    {
+      "id": "git-safeguards",
+      "siteId": "git-safeguards",
+      "repo": "wblakecaldwell/git-safeguards",
+      "title": "git-safeguards",
+      "domain": "ai-tooling",
+      "summary": "Machine-wide global git hooks and Go CLI combining gitleaks with ~70 custom patterns to stop secrets and PII from leaking.",
+      "repoUrl": "https://github.com/wblakecaldwell/git-safeguards",
+      "x": 0.1241,
+      "y": 0.94,
+      "neighbors": [
+        {
+          "id": "personal-memory",
+          "score": 0.742
+        },
+        {
+          "id": "pawl",
+          "score": 0.718
+        },
+        {
+          "id": "reading-log",
+          "score": 0.675
+        },
+        {
+          "id": "project-council",
+          "score": 0.653
+        }
+      ]
+    }
+  ]
+}

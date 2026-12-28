@@ -272,6 +272,36 @@ window.SITE_DATA = {
   // First video is featured on the Front Page; the rest appear in the Screening Room strip.
   videos: [
     {
+      id: "vid-kid-icarus-ep4",
+      title: "Teaching an AI to Beat Kid Icarus Stage 2-1 Blind (Ep. 4)",
+      duration: "YOUTUBE",
+      tag: "RL EXPERIMENT",
+      thumb: "./assets/kid-icarus-ep4.jpg",
+      youtubeId: "_eMVgjii9r0",
+      relatedId: "kid-icarus-trainer",
+      note: "Overcoming the 3-tile pillar wall freeze to land the first blind World 2-1 clear—still with 0% real stages in training."
+    },
+    {
+      id: "vid-kid-icarus-ep3",
+      title: "I Rebuilt My Kid Icarus AI's Eyes — And Found a 1-Pixel Bug (Ep. 3)",
+      duration: "YOUTUBE",
+      tag: "RL EXPERIMENT",
+      thumb: "./assets/kid-icarus-ep3.jpg",
+      youtubeId: "C1kCLHJeHCw",
+      relatedId: "kid-icarus-trainer",
+      note: "Tracking down a 1-pixel wrap/ice-ledge bug and scaling to multi-stage blind evaluation."
+    },
+    {
+      id: "vid-kid-icarus-ep2",
+      title: "My AI Cleared Kid Icarus Stage 1 Without Ever Seeing It — 8 Blind Clears (Ep. 2)",
+      duration: "YOUTUBE",
+      tag: "RL EXPERIMENT",
+      thumb: "./assets/kid-icarus-ep2.jpg",
+      youtubeId: "zCD6lDqpIhg",
+      relatedId: "kid-icarus-trainer",
+      note: "obs_v3 pickup vision, 100% side-room survival, and 8 blind Stage 1 clears across 906 runs."
+    },
+    {
       id: "vid-kid-icarus",
       title: "I Trained an AI to Play NES Kid Icarus Without Ever Letting It See the Game (Ep. 1)",
       duration: "YOUTUBE",
@@ -367,7 +397,7 @@ window.SITE_DATA = {
   ],
 
   // Optional short date stamp shown in The Lab banner
-  labUpdated: "Dec 8",
+  labUpdated: "Dec 28",
 
   // Lab Entries (newest-first).
   // Statuses: "ACTIVE" | "BREWING" | "PROTOTYPE" | "ON ICE"
@@ -404,23 +434,66 @@ window.SITE_DATA = {
       kind: "RL / Game AI",
       status: "ACTIVE",
       title: "Kid Icarus Solver: Pure-Gym RL Policy",
-      updated: "Dec 8",
+      updated: "Dec 27",
       repo: "wblakecaldwell/kid-icarus-trainer",
       thumb: "./assets/kid-icarus-vision.png",
       thumbAlt: "Kid Icarus Solver blind Stage 1 run alongside live 18x16 model vision grid",
-      note: "Training a local PyTorch policy to play NES Kid Icarus using only procedural gym levels—0% real stages in training, tested blind on Stage 1 & 2. Just upgraded to MapExtractorV2 with side-room vision.",
-      tryUrl: "https://www.youtube.com/watch?v=Jcop0l_52lc",
-      tryLabel: "Watch Ep. 1 ↗",
+      note: "Training a local PyTorch policy to play NES Kid Icarus using only procedural gym levels—0% real stages in training, tested blind across Worlds 1–3. Champion 169 now clears Stage 1-1 and Overworld 2-1 blind, while obs_v11 adds 1.6s of temporal memory for Stage 1-2.",
+      log: [
+        { date: "Dec 27", text: "Promoted Champion 169 (obs_v10 tri-mode experts, 6/120 blind Stage 2-1 clears, 22/150 noisy Stage 1-1 clears) and landed obs_v11 causal temporal memory for Stage 1-2." },
+        { date: "Dec 21", text: "Wired Wave Arena into Pure-Gym training and built an idle-aware macOS menu bar trainer that pauses whenever you use the Mac." },
+        { date: "Dec 10", text: "Episode 2 & obs_v3: added Health Chalice & Harp pickups, solved side-room deaths, and reached 8/100 blind Stage 1 clears." }
+      ],
+      tryUrl: "https://www.youtube.com/watch?v=_eMVgjii9r0",
+      tryLabel: "Watch Ep. 4 ↗",
       repoUrl: "https://github.com/wblakecaldwell/kid-icarus-trainer",
       hood: {
-        summary: "Local PyTorch reinforcement learning policy that trains exclusively on procedurally generated NES-style climbing gyms so it generalizes to real Kid Icarus stages completely blind.",
-        stack: ["PyTorch", "Procedural NES Gym", "MapExtractorV2", "18×16 World Grid", "Apple Silicon"],
+        summary: "Local PyTorch reinforcement learning policy trained exclusively on procedurally generated NES-style gyms (0% real stages) so it generalizes blind across Underworld, Fortress, and Overworld stages on Apple Silicon.",
+        stack: ["PyTorch", "Procedural NES Gym", "obs_v10 / obs_v11", "Tri-Mode Experts", "Apple Silicon"],
+        progression: {
+          heading: "0% Real-Stages Blind-Climb Arc (Ep. 1 → Ep. 4)",
+          steps: [
+            {
+              ep: "EP. 1",
+              obs: "obs_v2",
+              title: "Stage 1-1 Blind Clear",
+              metric: "1st blind clear",
+              reach: 28,
+              url: "https://www.youtube.com/watch?v=Jcop0l_52lc"
+            },
+            {
+              ep: "EP. 2",
+              obs: "obs_v3",
+              title: "Pickups & Side-Rooms",
+              metric: "8 blind clears",
+              reach: 52,
+              url: "https://www.youtube.com/watch?v=zCD6lDqpIhg"
+            },
+            {
+              ep: "EP. 3",
+              obs: "1-px fix",
+              title: "Wrap & Ice-Ledge Fix",
+              metric: "0% floor slips",
+              reach: 74,
+              url: "https://www.youtube.com/watch?v=C1kCLHJeHCw"
+            },
+            {
+              ep: "EP. 4",
+              obs: "Champ 169",
+              title: "Blind Stage 2-1 Clears",
+              metric: "6/120 W2-1 clears",
+              reach: 100,
+              active: true,
+              url: "https://www.youtube.com/watch?v=_eMVgjii9r0"
+            }
+          ]
+        },
         pipeline: [
-          { step: "0% Real-Stage Training", detail: "Policy never sees a real Kid Icarus level during training—forcing general platforming, wrapping jumps, and enemy avoidance instead of route memorization." },
-          { step: "MapExtractorV2 Vision", detail: "Upgraded to obs_version 2 with an 18×16 egocentric world grid and side-room parity so the agent reads doors and wraparound edges." },
-          { step: "Blind Stage 1 & 2 Eval", detail: "Drops checkpoints directly into real NES Stage 1 and Stage 2 to measure genuine zero-shot transfer." }
+          { step: "0% Real-Stage Training", detail: "Trains solely on procedural climbing gyms, Fortress rooms, and Overworld skydrops—tests enforce zero real-stage leakage." },
+          { step: "Tri-Mode Experts & Temporal Memory", detail: "Routes Vertical climbs (1-1..3-1), Fortress dungeons (1-4), and Overworld (2-1) to dedicated residual branches, now adding 1.6s of causal entity history (obs_v11)." },
+          { step: "6-Seed Blind Exam", detail: "Benchmarks every checkpoint blind across paired and sealed holdout seeds (reaching 6/120 blind Stage 2-1 clears and 81.67 on Fortress 1-4)." }
         ],
-        quirk: "Featured in Ep. 1 up in the Screening Room—watching an agent improvise its way up a level it has never seen is weirdly thrilling."
+        quirk: "Watching a policy that has never seen a real NES level navigate World 2-1's 3-tile pillars and reach 6 blind clears is the payoff of keeping real stages strictly out of training."
       }
     },
     {
@@ -429,19 +502,22 @@ window.SITE_DATA = {
       kind: "AI System",
       status: "ACTIVE",
       title: "Project Council: Weekly Vetted Hobby Pitches",
-      updated: "Dec 8",
+      updated: "Dec 28",
       repo: "wblakecaldwell/project-council",
       thumb: "./assets/project-council-owls.gif",
       thumbAlt: "Animated terminal parliament of owls running Project Council stages",
       note: "A self-hosted council of AI roles running inside a locked macOS container VM—pitches ideas from your sources, checks prior art, tries to kill them, and leaves one vetted pitch a week.",
+      log: [
+        { date: "Dec 28", text: "Added per-council scheduling so multiple councils can run independently, plus 5 new starter packs (creative coding, local AI agents, maker/CAD, signals/RF, and whimsical local AI)." }
+      ],
       repoUrl: "https://github.com/wblakecaldwell/project-council",
       hood: {
-        summary: "A multi-role council (Scouts, Generator, Gate, Critic, Muse, Canary, Judge, Pitch Writer) running inside Apple's container VM with an animated parliament-of-owls terminal UI.",
-        stack: ["Python", "Apple container VM", "Multi-Role Agents", "Prior-Art Search", "ANSI Terminal UI"],
+        summary: "A multi-role council (Scouts, Generator, Gate, Critic, Muse, Canary, Judge, Pitch Writer) running inside Apple's container VM with an animated parliament-of-owls terminal UI and 7 domain starter packs.",
+        stack: ["Python 3.12+", "Apple container VM", "Multi-Role Agents", "7 Starter Packs", "ANSI Terminal UI"],
         pipeline: [
-          { step: "Scout & Generate", detail: "Gathers fresh sparks from configured sources and pitches candidate hobby builds tailored to your profile." },
+          { step: "Scout & Generate", detail: "Gathers fresh sparks from starter-pack feeds (woodworking, research ML, creative coding, local AI, maker/CAD, signals/RF, whimsical AI) and pitches builds tailored to your profile." },
           { step: "Gate, Critic & Canary", detail: "Deterministic rules filter early misfits; Critic searches prior art and tries to kill every idea—plus a planted bad canary checks that the Critic is actually awake." },
-          { step: "Muse, Judge & Pitch", detail: "Muse mashes far-field sparks back into the pool, Judge scores survivors, and the winner lands as one crisp weekly pitch." }
+          { step: "Muse, Judge & Multi-Council Schedule", detail: "Muse mashes far-field sparks back into the pool, Judge scores survivors, and per-council launchd/cron jobs deliver one crisp pitch per topic on your own cadence." }
         ],
         quirk: "The animated branch of ASCII owls in the terminal actually tracks every flying idea, gate bounce, red killed ✗, and golden winner ★ in real time."
       }
@@ -452,18 +528,23 @@ window.SITE_DATA = {
       kind: "AI System",
       status: "ACTIVE",
       title: "personal-memory: Local Markdown + Vector Vault",
-      updated: "Dec 8",
+      updated: "Dec 28",
       repo: "wblakecaldwell/personal-memory",
       thumb: "./assets/personal-memory-console.png",
       thumbAlt: "btop-style localhost web console for personal-memory vault",
       note: "A three-tier private memory vault (Markdown + SQLite FTS5 + local Ollama embeddings over MCP) with a zero-dependency localhost TUI web console and SSH-only sync.",
+      log: [
+        { date: "Dec 28", text: "Added a headless agy CLI runner for silent, least-privilege background consolidation with race-safe backlog catch-up." },
+        { date: "Dec 10", text: "Expanded the localhost console with 9 themes, 4 workspace layouts, and Vector Space neighbor-peek inspection." }
+      ],
       repoUrl: "https://github.com/wblakecaldwell/personal-memory",
       hood: {
         summary: "Local-first memory system exposing hybrid lexical + vector search over MCP, backed by plain Markdown files, SQLite WAL/FTS5, Ollama nomic-embed-text, and a pure-stdlib btop-style web console.",
         stack: ["Python Stdlib", "MCP Server", "SQLite FTS5 + WAL", "Ollama (nomic-embed-text)", "SSH-Only Git Sync"],
+        memoryGraphUrl: "./assets/public-memory-graph.json",
         pipeline: [
           { step: "3-Tier Markdown Vault", detail: "Human-readable Markdown atoms, daily logs, and open loops stay the source of truth—never locked in a proprietary cloud DB." },
-          { step: "Hybrid FTS5 + Vector Recall", detail: "Combines instant SQLite FTS5 keyword hits with local 768-dim Ollama embeddings and background deduplication/condensation." },
+          { step: "Hybrid FTS5 + Vector Recall", detail: "Combines instant SQLite FTS5 keyword hits with local 768-dim Ollama embeddings and silent headless agy consolidation." },
           { step: "Strict Loopback Guardrails", detail: "Zero-dependency localhost console verifies loopback-only binding, vault permissions, and pre-push hooks that block accidental public pushes." }
         ],
         quirk: "Designed so every coding agent shares durable memory across sessions without a single byte leaving your own machines."
@@ -511,7 +592,7 @@ window.SITE_DATA = {
       id: "lab-place-sim",
       domain: "games-sims",
       kind: "Simulation WIP",
-      status: "BREWING",
+      status: "ON ICE",
       title: "place-sim: More Realistic Pixel-Placing Behavior",
       updated: "Nov 24",
       repo: "wblakecaldwell/place-sim",
@@ -541,7 +622,42 @@ window.SITE_DATA = {
       status: "PROTOTYPE",
       title: "LTX-2.5 Animated Storybook Transitions",
       note: "Testing whether local image-to-video can animate 1950s storybook spreads without melting characters' faces on frame 14."
+    },
+    // COUNCIL_TEASER_START
+    {
+      "id": "lab-council-teaser",
+      "domain": "games-sims",
+      "kind": "Council Pick · Teaser WIP",
+      "status": "PROTOTYPE",
+      "title": "Lab Council Near-Miss: The Price Loom",
+      "updated": "Dec 28",
+      "note": "No pitch cleared the Judge bar this pass (10 killed). Closest Critic near-miss: A visual-acoustic evolutionary toy built around the exact Price equation: 24 harmonic reeds play a shimmering chord every bar while two competing forces pull the population—V…",
+      "hood": {
+        "summary": "A rotating Teaser WIP slot automatically populated from a dedicated Project Council (`site-lab`) pointed at Emergence Lab and weird-ai public notes.",
+        "stack": [
+          "Project Council",
+          "creative-coding-games",
+          "Locked agy Box",
+          "Weekly launchd"
+        ],
+        "pipeline": [
+          {
+            "step": "Judge Bar Held Firm",
+            "detail": "0 of 10 ideas cleared the bar in run 2026-12-28-0929, so the Lab slot highlights the strongest near-miss instead."
+          },
+          {
+            "step": "Best 'Killed by Critic' Near-Miss (3.2/5 avg)",
+            "detail": "The Price Loom — Killed because: With a closed population of 24 reeds and no birth, mutation, or octave-wrap mechanism, directional drift T and multiplicative selection V cannot sustain V = -T with \"species wildly swapping places\"—once reeds drift past the target pitch…"
+          },
+          {
+            "step": "Council Run 2026-12-28-0929",
+            "detail": "Funnel: 10 killed, 0 survived · Planted canary caught: yes · Seeded from emergence-lab & weird-ai public notes."
+          }
+        ],
+        "quirk": "Every week the council tries to kill its own ideas with prior-art search and a planted canary—only the top survivor (plus the most intriguing Critic near-miss) earns this rotating Lab slot."
+      }
     }
+    // COUNCIL_TEASER_END
   ],
 
   workingWithAi: [
