@@ -272,6 +272,20 @@ window.SITE_DATA = {
   // First video is featured on the Front Page; the rest appear in the Screening Room strip.
   videos: [
     {
+      id: "vid-kid-icarus-ep5",
+      title: "I Upgraded My Kid Icarus AI's Brain — And Caught a Hilarious Bug (Ep. 5)",
+      shortLabel: "Kid Icarus Ep. 5",
+      duration: "YOUTUBE",
+      tag: "RL + MULTIMODAL QA",
+      thumb: "./assets/kid-icarus-ep5.jpg",
+      youtubeId: "hIWZVNNm3Zw",
+      relatedId: "kid-icarus-trainer",
+      ctaLabel: "Watch Ep. 5 on YouTube ↗",
+      extraUrl: "https://blakecaldwell.net/kid-icarus-trainer/ep05-qa/",
+      extraLabel: "🎧 Before/After QA ↗",
+      note: "Upgrading Pit from a 7×7 keyhole to full 18×16 vision unlocked 6 blind Stage 2-1 clears—and an arrow-farming loophole solved by a sky-drop crawler. Rendered & QA'd end-to-end with zero manual editing."
+    },
+    {
       id: "vid-kid-icarus-ep4",
       title: "Teaching an AI to Beat Kid Icarus Stage 2-1 Blind (Ep. 4)",
       duration: "YOUTUBE",
@@ -397,7 +411,7 @@ window.SITE_DATA = {
   ],
 
   // Optional short date stamp shown in The Lab banner
-  labUpdated: "Dec 28",
+  labUpdated: "Dec 31",
 
   // Lab Entries (newest-first).
   // Statuses: "ACTIVE" | "BREWING" | "PROTOTYPE" | "ON ICE"
@@ -434,31 +448,40 @@ window.SITE_DATA = {
       kind: "RL / Game AI",
       status: "ACTIVE",
       title: "Kid Icarus Solver: Pure-Gym RL Policy",
-      updated: "Dec 27",
+      updated: "Dec 31",
       repo: "wblakecaldwell/kid-icarus-trainer",
       thumb: "./assets/kid-icarus-vision.png",
       thumbAlt: "Kid Icarus Solver blind Stage 1 run alongside live 18x16 model vision grid",
-      note: "Training a PyTorch policy on Apple Silicon to play NES Kid Icarus using only procedural gym levels—0% real stages in training, tested blind across Worlds 1–3. Champion 169 now clears Stage 1-1 and Overworld 2-1 blind, while obs_v11 adds 1.6s of temporal memory for Stage 1-2. Planned, managed, and documented as YouTube episodes with frontier AI (Antigravity).",
+      note: "Training a PyTorch policy on Apple Silicon to play NES Kid Icarus using only procedural gym levels—0% real stages in training, tested blind across Worlds 1–3. Episode 5 + an interactive Before/After multimodal QA walkthrough are now live, while obs_v15 contender Run 195 hit a new all-time paired high (57.77, 0.02 shy of promotion).",
       log: [
+        { date: "Dec 31", text: "Published Ep. 5 + interactive Before/After multimodal QA walkthrough (/kid-icarus-trainer/ep05-qa/) and ratcheted 3-lens QA rules into the repo; obs_v15 Run 195 hit a new all-time paired high (57.77) and Phase F6a shipped a tactical combat expert for Stage 1-2." },
         { date: "Dec 27", text: "Promoted Champion 169 (obs_v10 tri-mode experts, 6/120 blind Stage 2-1 clears, 22/150 noisy Stage 1-1 clears) and landed obs_v11 causal temporal memory for Stage 1-2." },
         { date: "Dec 21", text: "Wired Wave Arena into Pure-Gym training and built an idle-aware macOS menu bar trainer that pauses whenever you use the Mac." },
         { date: "Dec 10", text: "Episode 2 & obs_v3: added Health Chalice & Harp pickups, solved side-room deaths, and reached 8/100 blind Stage 1 clears." }
       ],
-      tryUrl: "https://www.youtube.com/watch?v=_eMVgjii9r0",
-      tryLabel: "Watch Ep. 4 ↗",
+      tryUrl: "https://www.youtube.com/watch?v=hIWZVNNm3Zw",
+      tryLabel: "Watch Ep. 5 ↗",
+      extraLinks: [
+        { label: "🎧 Before/After QA ↗", url: "https://blakecaldwell.net/kid-icarus-trainer/ep05-qa/" }
+      ],
+      storyLinks: [
+        { label: "🎧 Before/After QA Walkthrough ↗", url: "https://blakecaldwell.net/kid-icarus-trainer/ep05-qa/" },
+        { label: "Companion Short ↗", url: "https://www.youtube.com/shorts/FcvpPYsPEcw" },
+        { label: "All Kid Icarus Notes ↗", url: "https://blakecaldwell.net/kid-icarus-trainer/" }
+      ],
       repoUrl: "https://github.com/wblakecaldwell/kid-icarus-trainer",
       hood: {
-        summary: "PyTorch reinforcement learning policy trained on Apple Silicon exclusively on procedurally generated NES-style gyms (0% real stages) so it generalizes blind across Underworld, Fortress, and Overworld stages—with experiment planning, analysis, and YouTube devlogs built with frontier AI (Antigravity).",
-        stack: ["PyTorch", "Procedural NES Gym", "obs_v10 / obs_v11", "Tri-Mode Experts", "Apple Silicon + Antigravity"],
+        summary: "PyTorch reinforcement learning policy trained on Apple Silicon exclusively on procedurally generated NES-style gyms (0% real stages) so it generalizes blind across Underworld, Fortress, and Overworld stages—paired with an autonomous local-compute + frontier multimodal QA video pipeline that turns genuine milestones into YouTube episodes.",
+        stack: ["PyTorch", "Procedural NES Gym", "obs_v10 → obs_v15 + F6a", "Local Qwen3-TTS", "Antigravity + Gemini QA"],
         progression: {
-          heading: "0% Real-Stages Blind-Climb Arc (Ep. 1 → Ep. 4)",
+          heading: "0% Real-Stages Blind-Climb Arc (Ep. 1 → Ep. 5)",
           steps: [
             {
               ep: "EP. 1",
               obs: "obs_v2",
               title: "Stage 1-1 Blind Clear",
               metric: "1st blind clear",
-              reach: 28,
+              reach: 20,
               url: "https://www.youtube.com/watch?v=Jcop0l_52lc"
             },
             {
@@ -466,7 +489,7 @@ window.SITE_DATA = {
               obs: "obs_v3",
               title: "Pickups & Side-Rooms",
               metric: "8 blind clears",
-              reach: 52,
+              reach: 40,
               url: "https://www.youtube.com/watch?v=zCD6lDqpIhg"
             },
             {
@@ -474,26 +497,34 @@ window.SITE_DATA = {
               obs: "1-px fix",
               title: "Wrap & Ice-Ledge Fix",
               metric: "0% floor slips",
-              reach: 74,
+              reach: 60,
               url: "https://www.youtube.com/watch?v=C1kCLHJeHCw"
             },
             {
               ep: "EP. 4",
-              obs: "Champ 169",
-              title: "Blind Stage 2-1 Clears",
+              obs: "World 2-1",
+              title: "First Stage 2-1 Clear",
+              metric: "1st W2-1 clear",
+              reach: 80,
+              url: "https://www.youtube.com/watch?v=_eMVgjii9r0"
+            },
+            {
+              ep: "EP. 5",
+              obs: "18×16 Brain",
+              title: "Wide Brain & Arrow Bug",
               metric: "6/120 W2-1 clears",
               reach: 100,
               active: true,
-              url: "https://www.youtube.com/watch?v=_eMVgjii9r0"
+              url: "https://www.youtube.com/watch?v=hIWZVNNm3Zw"
             }
           ]
         },
         pipeline: [
-          { step: "0% Real-Stage Training", detail: "Trains solely on procedural climbing gyms, Fortress rooms, and Overworld skydrops—tests enforce zero real-stage leakage." },
-          { step: "Tri-Mode Experts & Temporal Memory", detail: "Routes Vertical climbs (1-1..3-1), Fortress dungeons (1-4), and Overworld (2-1) to dedicated residual branches, now adding 1.6s of causal entity history (obs_v11)." },
-          { step: "6-Seed Blind Exam", detail: "Benchmarks every checkpoint blind across paired and sealed holdout seeds (reaching 6/120 blind Stage 2-1 clears and 81.67 on Fortress 1-4)." }
+          { step: "0% Real-Stage Training", detail: "Trains at 11,000+ NES fps on procedural climbing gyms, Fortress rooms, and Overworld skydrops—tests enforce zero real-stage leakage while obs_v15 + Phase F6a add causal memory and a dedicated tactical combat expert." },
+          { step: "6-Seed Blind Exam", detail: "Benchmarks every checkpoint blind across paired and sealed holdout seeds (Champion 169 holds 6/120 blind Stage 2-1 clears; obs_v15 Run 195 just hit an all-time paired 57.77, 0.02 shy of promotion)." },
+          { step: "Autonomous Video + QA Ratchet", detail: "Local Apple Silicon renders 1080p60 replays and Qwen3-TTS voice; frontier Antigravity + Gemini runs 3-lens watch/listen QA (script, blind-ear 48 kHz, full video) and ratchets every catch back into repo specs." }
         ],
-        quirk: "Watching a policy that has never seen a real NES level navigate World 2-1's 3-tile pillars and reach 6 blind clears is the payoff of keeping real stages strictly out of training."
+        quirk: "Upgrading Pit to 18×16 vision made him smart enough to invent an arrow-farming reward loophole—camping in place for easy points right up until a sky-drop crawler bonked him on the head. Episode 5 shipped with zero manual video editing after 3 multimodal QA iterations."
       }
     },
     {
@@ -702,18 +733,78 @@ window.SITE_DATA = {
       domain: "ai-tooling",
       title: "Notes on Running Multi-Model Pipelines on Apple Silicon",
       tag: "FIELD NOTE",
-      summary: "What's actually been working for me: on-demand model loading/unloading via LM Studio, pairing MLX image models with small specialist LoRAs, and knowing when classical CV (like ORB) beats a 30B VLM.",
+      summary: "What's actually been working for me: on-demand model loading/unloading via LM Studio, pairing MLX models with specialist LoRAs, and knowing where 100% local compute hands off to frontier multimodal judgment.",
+      tryUrl: "https://blakecaldwell.net/kid-icarus-trainer/ep05-qa/",
+      tryLabel: "🎧 Ep. 5 Local vs. Frontier QA ↗",
       repoUrl: null,
       hood: {
-        summary: "A running notebook of practical patterns from building place-sim, weird-ai, and curbwatch locally.",
-        stack: ["LM Studio", "Ollama", "Apple MLX", "PyTorch MPS"],
+        summary: "A running notebook of practical patterns from building place-sim, weird-ai, curbwatch, and the Kid Icarus autonomous video pipeline on Apple Silicon.",
+        stack: ["LM Studio", "Ollama", "Apple MLX", "Qwen3-TTS", "PyTorch MPS", "Antigravity + Gemini QA"],
         pipeline: [
           { step: "Constraints Beat One-Shotting", detail: "Local models don't let you hide behind a massive prompt. Getting good results out of them forces real systems design—decomposition, verification, and clean handoffs—which turns out to be the exact same muscle you need for hard frontier-model problems." },
-          { step: "Load, Infer, Unload", detail: "Treat big local models like ephemeral CLI tools so they don't squat on unified memory all day." },
-          { step: "Hybrid > Pure AI", detail: "Use deterministic code/CV for geometry, alignment, and guardrails; save the LLM/VLM for ambiguity and creativity." }
+          { step: "Local Compute, Frontier Taste", detail: "Keep heavy compute 100% local (11k fps RL, Qwen3-TTS, Wav2Vec2/Whisper gates, 1080p60 rendering), and bring in frontier multimodal QA where prosody taste and cross-modal spatial checks still matter—then ratchet every lesson back into deterministic local checks." },
+          { step: "Hybrid > Pure AI", detail: "Treat big local models like ephemeral CLI tools (load, infer, unload) and use deterministic code/CV for geometry, alignment, loudness, and guardrails." }
         ],
-        quirk: "Zero API bills means you can let a weird simulation run for 8 hours overnight just to see what happens."
+        quirk: "Zero API bills means you can let a weird simulation run for 8 hours overnight just to see what happens—and save frontier tokens for the final 10% of craft."
       }
     }
-  ]
+  ],
+
+  // Interactive Before/After Multimodal QA Console (Zone 4 Spotlight)
+  qaSpotlight: {
+    eyebrow: "LIVE CASE STUDY · DEC 31 · LOCAL COMPUTE + FRONTIER MULTIMODAL QA",
+    title: "Teaching an AI Video Pipeline to Sound Human",
+    subtitle: "Episode 5 rendered 100% locally on Apple Silicon (PyTorch RL + Qwen3-TTS + 1080p60 ffmpeg), then passed through frontier Antigravity/Gemini watch-and-listen QA. Flip BEFORE ↔ AFTER below to hear real defects that scored 0.000 word error rate—and how every catch ratchets into Episode 6.",
+    walkthroughUrl: "https://blakecaldwell.net/kid-icarus-trainer/ep05-qa/",
+    videoUrl: "https://www.youtube.com/watch?v=hIWZVNNm3Zw",
+    shortUrl: "https://www.youtube.com/shorts/FcvpPYsPEcw",
+    tiers: [
+      { kind: "local", kicker: "100% Local · Apple Silicon", label: "11k fps RL · Qwen3-TTS · 4-Layer Gate · 1080p60" },
+      { kind: "cloud", kicker: "Frontier · Antigravity + Gemini", label: "Director · Producer · 3-Lens Watch/Listen QA" },
+      { kind: "human", kicker: "Human Gate · Final Switch", label: "Private Drafts Only · Manual YouTube Publish" }
+    ],
+    beats: [
+      {
+        id: "beat1",
+        tab: "01 · Spatial Bug",
+        kind: "video",
+        badge: "VIDEO + VOICE · SCENE 2",
+        headline: "Wrong-Side Spatial Callout & Rushed Cadence (0:19 – 0:40)",
+        missed: "Scene 2 upgraded to a side-by-side split (old 7×7 keyhole on the left, new 18×16 brain on the right), but a cached audio take still told viewers \"Look at the vision grid on the right\" while describing the left panel.",
+        fix: "Re-voiced in 3 calm, breath-spaced sentences directing eyes left first, then explicitly cueing \"Now look on the right.\"",
+        poster: "https://blakecaldwell.net/kid-icarus-trainer/ep05-qa/assets/beat1_poster.jpg",
+        beforeSrc: "https://blakecaldwell.net/kid-icarus-trainer/ep05-qa/assets/beat1_scene2_before.mp4",
+        afterSrc: "https://blakecaldwell.net/kid-icarus-trainer/ep05-qa/assets/beat1_scene2_after.mp4",
+        beforeHtml: "Look at the vision grid on the <del>right</del>. Until now, Pit's brain was peering through a tiny 7×7 keyhole right around his <del>feet, blind</del> to anything farther across the room. <del>So we</del> upgraded him to full-screen vision across the entire 18×16 map…",
+        afterHtml: "Look at the vision grid on the <ins>left</ins>. Until now, Pit's brain was peering through a tiny 7×7 keyhole right around his <ins>feet. He was blind</ins> to anything farther across the room. <ins>Now look on the right. We</ins> upgraded him to full-screen vision across the entire 18×16 map…"
+      },
+      {
+        id: "beat2",
+        tab: "02 · 0.000 CER Cadence",
+        kind: "audio",
+        badge: "AUDIO FOCUS · PURE CADENCE",
+        headline: "The Run-On Period That Scored 0.000 Word Error Rate (0:41)",
+        missed: "Around 0:02 in the Before clip, Qwen3 completely ignored the period after \"immediately\", fusing two sentences into \"clicked immediately on blind Stage 1-1.\" Whisper transcribed every word at 0.000 CER—only direct listening caught it.",
+        fix: "Tightened to \"clicked right away.\" with an explicit newline split enforcing a clean 260 ms natural breath (175.5 WPM).",
+        beforeSrc: "https://blakecaldwell.net/kid-icarus-trainer/ep05-qa/assets/beat2_cue05_before.mp3",
+        afterSrc: "https://blakecaldwell.net/kid-icarus-trainer/ep05-qa/assets/beat2_cue05_after.mp3",
+        beforeHtml: "On vertical climbing, the wider brain clicked <del>immediately.</del> On blind Stage 1-1, Pit surged to 65 points with 22 blind clears and zero stalls, cruising straight through the exit door.",
+        afterHtml: "On vertical climbing, the wider brain clicked <ins>right away.</ins> <span class=\"qa-pause\">260 ms breath</span> On blind Stage 1-1, Pit surged to 65 points with 22 blind clears and zero stalls, cruising straight through the exit door."
+      },
+      {
+        id: "beat4",
+        tab: "03 · Working-Memory Debt",
+        kind: "video",
+        badge: "BLIND-EAR PASS · SCENE 5B",
+        headline: "Essay Syntax, \"FARM-points\" Stress & Off-Literal Metaphor (1:28 – 1:41)",
+        missed: "Reading along hides punctuation flaws. A blind-ear pass caught a left-branching essay opener (15 words before the main verb), compound-noun stress on \"FARM-points\", and an abstract \"until gravity caught up\" metaphor while a crawler literally fell on Pit's head.",
+        fix: "Inserted a 420 ms punchline beat after \"loophole.\", flipped to outcome-first spoken English (\"rack up easy points\"), and grounded the punchline literally on the second crawler bonk.",
+        poster: "https://blakecaldwell.net/kid-icarus-trainer/ep05-qa/assets/beat3b_poster.jpg",
+        beforeSrc: "https://blakecaldwell.net/kid-icarus-trainer/ep05-qa/assets/beat3b_bug_why_before.mp4",
+        afterSrc: "https://blakecaldwell.net/kid-icarus-trainer/ep05-qa/assets/beat3b_bug_why_after.mp4",
+        beforeHtml: "The smarter brain had found a loophole. <del>Left unanchored from his old running habits, and paid too generously for every hit and kill, Pit figured out he could camp and farm points — until gravity caught up.</del>",
+        afterHtml: "The smarter brain had found a loophole. <span class=\"qa-pause\">420 ms beat</span> <ins>Pit realized he could camp in place and rack up easy points, because we paid too much for kills and hadn't anchored his old running habits. It worked great — right up until another crawler dropped onto his head.</ins>"
+      }
+    ]
+  }
 };

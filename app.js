@@ -127,13 +127,15 @@
 
   const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const state = {
-    dockKey: 'ep4',
+    dockKey: 'featured',
     liveIframe: false,
     simIdx: 0,
     feverPage: 0,
     ambientMode: prefersReduced ? 'off' : 'fireflies',
     vecStarId: 'personal-memory',
-    protoOpen: false
+    protoOpen: false,
+    qaBeatIdx: 0,
+    qaSide: 'before'
   };
 
   let memGraph = null;
@@ -145,8 +147,8 @@
     const fv = D.videos[0];
     return [
       {
-        key: 'ep4',
-        label: 'Kid Icarus Ep. 4',
+        key: 'featured',
+        label: fv.shortLabel || 'Latest Video',
         tag: 'VIDEO · NEW',
         aura: 'rgba(52, 211, 153, 0.38)',
         title: fv.title,
@@ -154,8 +156,10 @@
         thumb: fv.thumb,
         youtubeId: fv.youtubeId,
         inspectId: fv.relatedId || 'kid-icarus-trainer',
-        ctaLabel: 'Watch Ep. 4 on YouTube ↗',
-        ctaUrl: 'https://www.youtube.com/watch?v=' + fv.youtubeId
+        ctaLabel: fv.ctaLabel || 'Watch on YouTube ↗',
+        ctaUrl: 'https://www.youtube.com/watch?v=' + fv.youtubeId,
+        extraUrl: fv.extraUrl || null,
+        extraLabel: fv.extraLabel || null
       },
       {
         key: 'emergence',
@@ -249,6 +253,7 @@
         ${loaded.isEmergence ? `<button class="btn sm" type="button" data-sim-step="-1">◀ Prev Sim</button><button class="btn sm" type="button" data-sim-step="1">Next (${simIdx + 1}/${em.pages.length}) ▶</button>` : ''}
         ${loaded.isFever ? `<button class="btn sm amber" type="button" data-fever-flip="1">📖 Flip Page</button>` : ''}
         <a class="btn glow" href="${esc(loaded.ctaUrl)}" target="_blank" rel="noopener">${esc(loaded.ctaLabel)}</a>
+        ${loaded.extraUrl ? `<a class="btn amber" href="${esc(loaded.extraUrl)}" target="_blank" rel="noopener">${esc(loaded.extraLabel || 'Walkthrough ↗')}</a>` : ''}
         <button class="btn" type="button" data-story="${esc(loaded.inspectId)}">✨ Full Story</button>
       </div>
     `;
@@ -286,6 +291,7 @@
           <div class="exhibit-foot">
             ${hasStory ? `<button class="btn sm glow" type="button" data-story="${esc(item.id)}">✨ Open Story</button>` : ''}
             ${(item.tryUrl || item.ctaUrl) ? `<a class="btn sm" href="${esc(item.tryUrl || item.ctaUrl)}" target="_blank" rel="noopener">${esc(item.tryLabel || item.ctaLabel || 'Try ↗')}</a>` : ''}
+            ${Array.isArray(item.extraLinks) ? item.extraLinks.map(lk => `<a class="btn sm amber" href="${esc(lk.url)}" target="_blank" rel="noopener">${esc(lk.label)}</a>`).join('') : ''}
             ${item.repoUrl ? `<a class="btn sm" href="${esc(item.repoUrl)}" target="_blank" rel="noopener">GitHub ↗</a>` : ''}
           </div>
         </div>
@@ -304,9 +310,12 @@
         <div class="prog-band-head">
           <div>
             <span class="chip emerald" style="margin-bottom:6px;">★ 0% REAL-STAGES BLIND-CLIMB ARC</span>
-            <h3 style="font-size:1.35rem;">Kid Icarus Solver: From First Blind Clear to World 2-1</h3>
+            <h3 style="font-size:1.35rem;">Kid Icarus Solver: From First Blind Clear to World 2-1 &amp; Multimodal QA</h3>
           </div>
-          <button class="btn sm" type="button" data-story="kid-icarus-trainer">✨ Open Full Story</button>
+          <div class="prog-band-actions">
+            <a class="btn sm amber" href="https://blakecaldwell.net/kid-icarus-trainer/ep05-qa/" target="_blank" rel="noopener">🎧 Ep. 5 Before/After QA ↗</a>
+            <button class="btn sm" type="button" data-story="kid-icarus-trainer">✨ Open Full Story</button>
+          </div>
         </div>
         <div class="prog-arc">
           ${ki.hood.progression.steps.map(st => `
@@ -466,7 +475,95 @@
     </article>
   `).join('');
 
-  // ---------- ZONE 4: TOOLS, HOUSEHOLD & ODDITIES ----------
+  // ---------- ZONE 4: INTERACTIVE MULTIMODAL QA SPOTLIGHT + TOOLS ----------
+  function renderQaSpotlight() {
+    const host = document.getElementById('qaSpotlightBand');
+    const qa = D.qaSpotlight;
+    if (!host || !qa || !Array.isArray(qa.beats) || !qa.beats.length) return;
+    const beat = qa.beats[state.qaBeatIdx % qa.beats.length];
+    const isBefore = state.qaSide === 'before';
+    const mediaSrc = isBefore ? beat.beforeSrc : beat.afterSrc;
+    const waveHeights = isBefore
+      ? [28, 52, 74, 88, 62, 92, 78, 84, 46, 70, 95, 68, 54, 82, 60, 72, 48, 64]
+      : [22, 46, 68, 52, 16, 12, 14, 58, 76, 84, 62, 48, 72, 64, 44, 56, 38, 28];
+
+    host.innerHTML = `
+      <article class="qa-console ${isBefore ? 'side-before' : 'side-after'}">
+        <div class="qa-head">
+          <div>
+            <span class="chip ${isBefore ? 'pink' : 'emerald'}">● ${esc(qa.eyebrow)}</span>
+            <h3>${esc(qa.title)}</h3>
+            <p>${esc(qa.subtitle)}</p>
+          </div>
+          <a class="btn glow" href="${esc(qa.walkthroughUrl)}" target="_blank" rel="noopener">🎧 Full 6-Beat Walkthrough ↗</a>
+        </div>
+
+        <div class="qa-tiers">
+          ${qa.tiers.map(t => `
+            <div class="qa-tier ${esc(t.kind)}">
+              <span class="qa-tier-kicker">${esc(t.kicker)}</span>
+              <span class="qa-tier-label">${esc(t.label)}</span>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="qa-controls">
+          <div class="qa-tabs" role="tablist" aria-label="Select Episode 5 QA catch">
+            ${qa.beats.map((b, idx) => `
+              <button class="qa-tab ${idx === state.qaBeatIdx ? 'active' : ''}" type="button" role="tab" aria-selected="${idx === state.qaBeatIdx}" data-qa-beat="${idx}">${esc(b.tab)}</button>
+            `).join('')}
+          </div>
+          <div class="qa-ab" role="group" aria-label="Switch Before and After QA take">
+            <button class="${isBefore ? 'on-before' : ''}" type="button" data-qa-side="before">● BEFORE · Dec 27 Draft</button>
+            <button class="${!isBefore ? 'on-after' : ''}" type="button" data-qa-side="after">● AFTER · Dec 31 Humanified</button>
+          </div>
+        </div>
+
+        <div class="qa-stage">
+          <div class="qa-media-box">
+            ${beat.kind === 'video' ? `
+              <video key="${esc(beat.id)}-${esc(state.qaSide)}" controls preload="none" poster="${esc(beat.poster)}" src="${esc(mediaSrc)}"></video>
+            ` : `
+              <div class="qa-audio-stage">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <span class="chip ${isBefore ? 'pink' : 'emerald'}">${isBefore ? 'RAW DRAFT · 0.000 CER' : 'HUMANIFIED · 260 MS BREATH'}</span>
+                  <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#94a3b8;">48 KHZ QWEN3-TTS CUE</span>
+                </div>
+                <div class="qa-wave-bars" aria-hidden="true">
+                  ${waveHeights.map(h => `<span style="height:${h}%"></span>`).join('')}
+                </div>
+                <audio controls preload="none" src="${esc(mediaSrc)}"></audio>
+              </div>
+            `}
+          </div>
+
+          <div class="qa-notes-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span class="chip cyan">${esc(beat.badge)}</span>
+              <span class="chip ${isBefore ? 'pink' : 'emerald'}">${isBefore ? 'BEFORE TAKE' : 'AFTER FIX'}</span>
+            </div>
+            <div style="font-size:15px;font-weight:700;line-height:1.3;">${esc(beat.headline)}</div>
+            <div class="qa-script">${isBefore ? beat.beforeHtml : beat.afterHtml}</div>
+            <div class="qa-detail">
+              <strong>${isBefore ? 'What slipped past automated metrics:' : 'The humanified fix:'}</strong>
+              ${esc(isBefore ? beat.missed : beat.fix)}
+            </div>
+          </div>
+        </div>
+
+        <div class="qa-foot">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#94a3b8;">RATCHETED INTO NARRATION_SPEC.MD · AUTO_VIDEO_SPEC.MD · CONTINUOUS_TRAIN.PY</span>
+          <div class="qa-foot-links">
+            <a class="btn sm amber" href="${esc(qa.walkthroughUrl)}" target="_blank" rel="noopener">Compare All 6 Beats ↗</a>
+            <a class="btn sm" href="${esc(qa.videoUrl)}" target="_blank" rel="noopener">Watch Ep. 5 ↗</a>
+            <a class="btn sm" href="${esc(qa.shortUrl)}" target="_blank" rel="noopener">Companion Short ↗</a>
+          </div>
+        </div>
+      </article>
+    `;
+  }
+  renderQaSpotlight();
+
   const toolAndOddityIds = [
     'lab-council-teaser',
     'pawl',
@@ -547,6 +644,7 @@
       ${nbrsHtml}
       <div style="display:flex;gap:10px;flex-wrap:wrap;padding-top:6px;">
         ${(it.ctaUrl || it.tryUrl) ? `<a class="btn glow" href="${esc(it.ctaUrl || it.tryUrl)}" target="_blank" rel="noopener">${esc(it.ctaLabel || it.tryLabel || 'Launch ↗')}</a>` : ''}
+        ${Array.isArray(it.storyLinks || it.extraLinks) ? (it.storyLinks || it.extraLinks).map(lk => `<a class="btn amber" href="${esc(lk.url)}" target="_blank" rel="noopener">${esc(lk.label)}</a>`).join('') : ''}
         ${it.repoUrl ? `<a class="btn" href="${esc(it.repoUrl)}" target="_blank" rel="noopener">View Source on GitHub ↗</a>` : ''}
       </div>
     `;
@@ -812,6 +910,20 @@
     if (ff) {
       state.feverPage++;
       renderHero();
+      return;
+    }
+
+    const qab = e.target.closest('[data-qa-beat]');
+    if (qab) {
+      state.qaBeatIdx = Number(qab.dataset.qaBeat) || 0;
+      renderQaSpotlight();
+      return;
+    }
+
+    const qas = e.target.closest('[data-qa-side]');
+    if (qas) {
+      state.qaSide = qas.dataset.qaSide === 'after' ? 'after' : 'before';
+      renderQaSpotlight();
       return;
     }
   });

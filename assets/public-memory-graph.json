@@ -39,7 +39,7 @@
       "repo": "wblakecaldwell/kid-icarus-trainer",
       "title": "Kid Icarus Solver",
       "domain": "games-sims",
-      "summary": "Local PyTorch RL policy trained purely on procedural gyms (0% real stages) and tested blind across NES Kid Icarus worlds.",
+      "summary": "Local PyTorch RL policy trained purely on procedural gyms (0% real stages) and tested blind across NES Kid Icarus worlds, paired with an autonomous local-compute + frontier multimodal QA video pipeline and interactive Before/After walkthroughs.",
       "repoUrl": "https://github.com/wblakecaldwell/kid-icarus-trainer",
       "x": 0.3279,
       "y": 0.2067,
